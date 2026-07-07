@@ -81,7 +81,30 @@ export async function createMenuFromCategories({ location } = {}) {
       path: categoryPathBySlug(category.slug),
     }));
 
-  if (menuItems.length === 0) return undefined;
+  if (menuItems.length === 0) {
+    // M1 offline placeholder: no WordPress backend yet, so surface a betting-led
+    // Turkish nav so the branded site is reviewable. Replaced by the real
+    // category-derived nav (in betting-first creation order) once the backend exists.
+    const FALLBACK = [
+      { slug: 'bahis-rehberleri', name: 'Bahis Rehberleri' },
+      { slug: 'iddaa', name: 'IDDAA' },
+      { slug: 'tahminler', name: 'Tahminler' },
+      { slug: 'mac-merkezi', name: 'Maç Merkezi' },
+      { slug: 'futbol', name: 'Futbol' },
+      { slug: 'basketbol', name: 'Basketbol' },
+      { slug: 'diger-sporlar', name: 'Diğer Sporlar' },
+    ];
+    return {
+      menuItems: FALLBACK.map((c, i) => ({
+        id: 1000 + i,
+        parentId: 0,
+        label: c.name,
+        title: c.name,
+        path: categoryPathBySlug(c.slug),
+      })),
+      locations: [location],
+    };
+  }
 
   return {
     menuItems,

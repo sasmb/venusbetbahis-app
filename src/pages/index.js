@@ -15,15 +15,15 @@ import Footer from 'components/Footer';
 // system, wired to real WordPress posts + the VenusBetBahis category taxonomy.
 
 const CHIPS = [
-  'All',
+  'Tümü',
   'Süper Lig',
-  'Basketball',
-  'Volleyball',
+  'Basketbol',
+  'Voleybol',
   'IDDAA',
   'Formula 1',
-  'MMA & Boxing',
-  'Horse Racing',
-  'Guides',
+  'MMA & Boks',
+  'At Yarışı',
+  'Rehberler',
 ];
 
 function stripHtml(s = '') {
@@ -38,12 +38,12 @@ function fmtDate(d) {
   if (!d) return '';
   try {
     const dt = new Date(d);
-    return dt.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    return dt.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short', year: 'numeric' });
   } catch {
     return '';
   }
 }
-const catOf = (p) => p?.categories?.[0]?.name || 'News';
+const catOf = (p) => p?.categories?.[0]?.name || 'Haberler';
 const authorOf = (p) => p?.author?.name || 'VenusBetBahis';
 
 export default function Home({ posts = [] }) {
@@ -52,9 +52,9 @@ export default function Home({ posts = [] }) {
   const router = useRouter();
   const canonical = `${homepage}${router.asPath}`;
   const ogImage = `${homepage}/android-chrome-512x512.png`;
-  const pageTitle = 'VenusBetBahis: Turkish Sports News, Predictions & Betting Tips';
+  const pageTitle = 'VenusBetBahis: Türk Spor Haberleri, Tahminler ve Bahis İpuçları';
   const pageDesc =
-    'VenusBetBahis: every matchup, one place. Match previews, expert predictions and honest IDDAA betting tips across Süper Lig, basketball, volleyball and more.';
+    'VenusBetBahis: her maç, tek adreste. Süper Lig, basketbol, voleybol ve daha fazlasında maç önizlemeleri, uzman tahminleri ve dürüst IDDAA bahis ipuçları.';
 
   const [chip, setChip] = useState(0);
   const [showTop, setShowTop] = useState(false);
@@ -99,9 +99,9 @@ export default function Home({ posts = [] }) {
         <div className="crumbs-wrap">
           <div className="wrap">
             <nav className="crumbs" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
+              <Link href="/">Ana Sayfa</Link>
               <span className="sep">›</span>
-              <span className="current">Sports News, Predictions &amp; Betting Tips</span>
+              <span className="current">Spor Haberleri, Tahminler ve Bahis İpuçları</span>
             </nav>
           </div>
         </div>
@@ -109,21 +109,21 @@ export default function Home({ posts = [] }) {
         {/* HERO */}
         <section className="hero">
           <div className="wrap">
-            <p className="label">Every matchup. One place.</p>
+            <p className="label">Her maç. Tek adres.</p>
             <h1 className="display">
-              Know the game before
+              Düdük çalmadan önce
               <br />
-              the whistle <span className="em">blows.</span>
+              oyunu <span className="em">tanı.</span>
             </h1>
             <p className="lead">
-              Match previews, expert predictions and honest IDDAA betting tips, across every Turkish sport that matters.
+              Önem taşıyan her Türk sporunda maç önizlemeleri, uzman tahminleri ve dürüst IDDAA bahis ipuçları.
             </p>
             <div className="hero-actions">
               <Link href="/categories/betting-guides/" className="btn btn-primary btn-lg">
-                Today&apos;s tips
+                Günün ipuçları
               </Link>
               <Link href="/posts/" className="btn btn-outline btn-lg">
-                Latest news
+                Son haberler
               </Link>
             </div>
             <div className="stats">
@@ -131,15 +131,15 @@ export default function Home({ posts = [] }) {
                 <div className="n tnum">
                   10<span className="red">+</span>
                 </div>
-                <div className="t">Sports &amp; leagues covered across Turkish sport</div>
+                <div className="t">Türk sporunda kapsanan spor ve lig sayısı</div>
               </div>
               <div className="stat">
-                <div className="n">Daily</div>
-                <div className="t">Fresh previews, recaps and IDDAA tips</div>
+                <div className="n">Günlük</div>
+                <div className="t">Taze önizlemeler, özetler ve IDDAA ipuçları</div>
               </div>
               <div className="stat">
-                <div className="n">100%</div>
-                <div className="t">Honest calls: value and risk, never hype</div>
+                <div className="n">%100</div>
+                <div className="t">Dürüst yorumlar: abartısız değer ve risk analizi</div>
               </div>
             </div>
           </div>
@@ -164,58 +164,58 @@ export default function Home({ posts = [] }) {
             <div className="featured">
               <div className="feat-img">
                 <span className="ph">
-                  {featured ? stripHtml(featured.title).toUpperCase() : 'KNOW THE GAME BEFORE THE WHISTLE BLOWS'}
+                  {featured ? stripHtml(featured.title).toUpperCase() : 'DÜDÜK ÇALMADAN ÖNCE OYUNU TANI'}
                 </span>
                 <span className="wm">
-                  Venus<span className="r">BetBahis</span> · Gamble Responsibly
+                  Venus<span className="r">BetBahis</span> · Sorumlu Oynayın
                 </span>
               </div>
               <div className="feat-content">
                 <div className="feat-head">
                   <span className="cat">
                     <span className="star">★</span>
-                    <span className="cat-label">{featured ? catOf(featured) : 'Betting News'}</span>
+                    <span className="cat-label">{featured ? catOf(featured) : 'Bahis Haberleri'}</span>
                   </span>
-                  <span className="pill-featured">Featured Article</span>
+                  <span className="pill-featured">Öne Çıkan Yazı</span>
                 </div>
                 <h2 className="title">
                   <Link href={featured ? `/posts/${featured.slug}` : '#'}>
-                    {featured ? stripHtml(featured.title) : 'World Cup 2026 IDDAA Betting Guide for Turkish Bettors'}
+                    {featured ? stripHtml(featured.title) : '2026 Dünya Kupası IDDAA Bahis Rehberi'}
                   </Link>
                 </h2>
                 <div className="feat-credit-row">
                   <span className="credit">
                     <span className="name">{featured ? authorOf(featured) : 'Emre Demir'}</span>
-                    <span className="role">Senior Sports Writer</span>
-                    <span className="date">Last updated: {featured ? fmtDate(featured.date) : 'Jun 2026'}</span>
+                    <span className="role">Kıdemli Spor Yazarı</span>
+                    <span className="date">Son güncelleme: {featured ? fmtDate(featured.date) : 'Haz 2026'}</span>
                   </span>
                 </div>
                 <p className="feat-excerpt">
                   {featured
                     ? stripHtml(featured.excerpt).slice(0, 220)
-                    : 'Match previews, expert predictions and honest IDDAA betting tips across Turkish sport. Publish your drafts to see your latest articles featured here.'}
+                    : 'Türk sporunda maç önizlemeleri, uzman tahminleri ve dürüst IDDAA bahis ipuçları. Taslaklarınızı yayınlayın, en son makaleleriniz burada öne çıksın.'}
                 </p>
                 <ul className="readlist">
                   {latest.length ? (
                     latest.map((p) => (
                       <li key={p.slug}>
-                        <span className="rd">READ:</span>
+                        <span className="rd">OKU:</span>
                         <Link href={`/posts/${p.slug}`}>{stripHtml(p.title)}</Link>
                       </li>
                     ))
                   ) : (
                     <>
                       <li>
-                        <span className="rd">READ:</span>
-                        <Link href="#">France vs Sweden Preview: Odds, Tips &amp; Prediction</Link>
+                        <span className="rd">OKU:</span>
+                        <Link href="#">Fransa - İsveç Önizlemesi: Oranlar, İpuçları ve Tahmin</Link>
                       </li>
                       <li>
-                        <span className="rd">READ:</span>
-                        <Link href="#">Türkiye 3-2 USA: Match Report &amp; Reaction</Link>
+                        <span className="rd">OKU:</span>
+                        <Link href="#">Türkiye 3-2 ABD: Maç Raporu ve Değerlendirme</Link>
                       </li>
                       <li>
-                        <span className="rd">READ:</span>
-                        <Link href="#">IDDAA Explained: How to Bet on Sports in Turkey</Link>
+                        <span className="rd">OKU:</span>
+                        <Link href="#">IDDAA Anlatıldı: Türkiye&apos;de Spor Bahisleri Nasıl Yapılır</Link>
                       </li>
                     </>
                   )}
@@ -229,8 +229,8 @@ export default function Home({ posts = [] }) {
         <section className="block" style={{ paddingTop: 0 }}>
           <div className="wrap">
             <div className="sec-head">
-              <h2 className="h2">Latest betting articles</h2>
-              <Link href="/posts/">All articles →</Link>
+              <h2 className="h2">Son bahis yazıları</h2>
+              <Link href="/posts/">Tüm yazılar →</Link>
             </div>
             <div className="art-grid">
               {(latest.length ? latest : [0, 1, 2]).map((p, i) =>
@@ -245,23 +245,23 @@ export default function Home({ posts = [] }) {
                     </h3>
                     <span className="credit">
                       <span className="name">{authorOf(p)}</span>
-                      <span className="role">Writer</span>
-                      <span className="meta">Updated {fmtDate(p.date)}</span>
+                      <span className="role">Yazar</span>
+                      <span className="meta">Güncelleme: {fmtDate(p.date)}</span>
                     </span>
                   </article>
                 ) : (
                   <article className="art" key={i}>
                     <span className="cat">
                       <span className="star">★</span>
-                      <span className="cat-label">Betting News</span>
+                      <span className="cat-label">Bahis Haberleri</span>
                     </span>
                     <h3>
-                      <Link href="/posts/">Publish your drafts to fill this section</Link>
+                      <Link href="/posts/">Bu bölümü doldurmak için taslaklarınızı yayınlayın</Link>
                     </h3>
                     <span className="credit">
                       <span className="name">Emre Demir</span>
-                      <span className="role">Writer</span>
-                      <span className="meta">Updated Jun 2026</span>
+                      <span className="role">Yazar</span>
+                      <span className="meta">Güncelleme: Haz 2026</span>
                     </span>
                   </article>
                 )
@@ -274,43 +274,43 @@ export default function Home({ posts = [] }) {
         <section className="block" style={{ paddingTop: 0 }}>
           <div className="wrap">
             <div className="sec-head">
-              <h2 className="h2">Live &amp; upcoming</h2>
-              <Link href="/categories/match-previews/">Full fixtures →</Link>
+              <h2 className="h2">Canlı ve yaklaşan</h2>
+              <Link href="/categories/match-previews/">Tüm fikstür →</Link>
             </div>
             <div className="matchcards">
               <div className="mc">
                 <div className="mc-top">
-                  <span className="league">World Cup · Round of 32</span>
-                  <span className="status">30 Jun</span>
+                  <span className="league">Dünya Kupası · Son 32 Turu</span>
+                  <span className="status">30 Haz</span>
                 </div>
                 <div className="mc-teams">
-                  <span className="tm">FRANCE</span>
+                  <span className="tm">FRANSA</span>
                   <span className="score" style={{ fontSize: 14, color: '#8AA3B0' }}>
                     VS
                   </span>
-                  <span className="tm">SWEDEN</span>
+                  <span className="tm">İSVEÇ</span>
                 </div>
                 <div style={{ marginTop: 14, paddingTop: 14, borderTop: '.5px solid rgba(255,255,255,.14)' }}>
                   <Link href="/categories/match-previews/" style={{ color: '#fff', fontWeight: 600, fontSize: 14 }}>
-                    Read our match previews →
+                    Maç önizlemelerimizi okuyun →
                   </Link>
                 </div>
               </div>
               <div className="mc">
                 <div className="mc-top">
-                  <span className="league">World Cup · Group stage</span>
+                  <span className="league">Dünya Kupası · Grup Aşaması</span>
                   <span className="status" style={{ color: '#8AA3B0' }}>
-                    Full time
+                    Maç sonu
                   </span>
                 </div>
                 <div className="mc-teams">
                   <span className="tm">TÜRKİYE</span>
                   <span className="score tnum">3-2</span>
-                  <span className="tm">USA</span>
+                  <span className="tm">ABD</span>
                 </div>
                 <div style={{ marginTop: 14, paddingTop: 14, borderTop: '.5px solid rgba(255,255,255,.14)' }}>
                   <Link href="/categories/match-recaps/" style={{ color: '#fff', fontWeight: 600, fontSize: 14 }}>
-                    Read our match reports →
+                    Maç özetlerimizi okuyun →
                   </Link>
                 </div>
               </div>
@@ -322,8 +322,8 @@ export default function Home({ posts = [] }) {
         <section className="block" style={{ paddingTop: 0 }}>
           <div className="wrap">
             <div className="sec-head">
-              <h2 className="h2">From the blog</h2>
-              <Link href="/posts/">All posts →</Link>
+              <h2 className="h2">Blogdan</h2>
+              <Link href="/posts/">Tüm yazılar →</Link>
             </div>
             <div className="cards">
               {(cards.length ? cards : [0, 1, 2, 3]).map((p, i) =>
@@ -349,19 +349,19 @@ export default function Home({ posts = [] }) {
                 ) : (
                   <Link className="card" href="/posts/" key={i}>
                     <div className="card-img">
-                      VS<span className="tag tag-sport">Sport</span>
+                      VS<span className="tag tag-sport">Spor</span>
                     </div>
                     <div className="card-body">
                       <span className="cat" style={{ marginBottom: 8 }}>
                         <span className="star">★</span>
                         <span className="cat-label" style={{ fontSize: 11 }}>
-                          News
+                          Haberler
                         </span>
                       </span>
-                      <h3>Publish drafts to populate the blog grid</h3>
+                      <h3>Blog ızgarasını doldurmak için taslakları yayınlayın</h3>
                       <div className="meta">
                         <span>VenusBetBahis</span>
-                        <span>Jun 2026</span>
+                        <span>Haz 2026</span>
                       </div>
                     </div>
                   </Link>
@@ -375,27 +375,27 @@ export default function Home({ posts = [] }) {
         <section className="block" style={{ paddingTop: 0 }}>
           <div className="wrap">
             <div className="sec-head">
-              <h2 className="h2">Betting analysis &amp; tips</h2>
-              <Link href="/categories/betting-guides/">All predictions →</Link>
+              <h2 className="h2">Bahis analizi ve ipuçları</h2>
+              <Link href="/categories/betting-guides/">Tüm tahminler →</Link>
             </div>
             <div className="tips">
               {[
                 [
-                  'France vs Sweden',
-                  'Our World Cup Round of 32 preview: form, key players and where the value sits.',
-                  'Match Preview',
+                  'Fransa - İsveç',
+                  'Dünya Kupası Son 32 Turu önizlememiz: form, kilit oyuncular ve değerin nerede olduğu.',
+                  'Maç Önizlemesi',
                   '/categories/match-previews/',
                 ],
                 [
-                  'World Cup 2026 on IDDAA',
-                  'How to bet the knockouts on IDDAA: key markets, accumulators and the extra-time rules.',
-                  'Betting Guide',
+                  "IDDAA'da 2026 Dünya Kupası",
+                  "IDDAA'da eleme turlarına nasıl bahis yapılır: temel marketler, kombine bahisler ve uzatma kuralları.",
+                  'Bahis Rehberi',
                   '/categories/betting-guides/',
                 ],
                 [
-                  'Galatasaray & the title race',
-                  'What Osimhen and a big summer mean for Süper Lig 2026-27 title odds.',
-                  'Analysis',
+                  'Galatasaray ve şampiyonluk yarışı',
+                  'Osimhen ve yoğun bir yaz transfer döneminin Süper Lig 2026-27 şampiyonluk oranlarına etkisi.',
+                  'Analiz',
                   '/categories/super-lig/',
                 ],
               ].map(([teams, copy, label, href]) => (
@@ -414,12 +414,12 @@ export default function Home({ posts = [] }) {
                     href={href}
                     className="btn btn-primary"
                     style={{ width: '100%', textAlign: 'center' }}
-                    aria-label={`Read full analysis: ${teams}`}
+                    aria-label={`Tam analizi oku: ${teams}`}
                   >
-                    Read full analysis
+                    Tam analizi oku
                   </Link>
                   <p className="resp">
-                    18+ · Please gamble responsibly · IDDAA is Turkey&apos;s only licensed operator
+                    18+ · Lütfen sorumlu oynayın · IDDAA, Türkiye&apos;nin tek lisanslı operatörüdür
                   </p>
                 </div>
               ))}
@@ -432,16 +432,16 @@ export default function Home({ posts = [] }) {
           <div className="wrap">
             <div className="news">
               <div>
-                <p className="label">Newsletter</p>
+                <p className="label">Bülten</p>
                 <h2 className="h2" style={{ color: '#fff' }}>
-                  Never miss a matchup
+                  Hiçbir maçı kaçırmayın
                 </h2>
-                <p>The week&apos;s best previews, tips and exclusives, straight to your inbox every Friday.</p>
+                <p>Haftanın en iyi önizlemeleri, ipuçları ve özel içerikleri, her Cuma doğrudan e-postanızda.</p>
               </div>
               <form className="news-form" onSubmit={(e) => e.preventDefault()}>
-                <input type="email" placeholder="your@email.com" aria-label="Email address" />
+                <input type="email" placeholder="ornek@eposta.com" aria-label="E-posta adresi" />
                 <button className="btn btn-primary btn-lg" type="submit">
-                  Subscribe
+                  Abone Ol
                 </button>
               </form>
             </div>
@@ -452,17 +452,17 @@ export default function Home({ posts = [] }) {
         <section className="block who">
           <div className="wrap">
             <div className="sec-head">
-              <h2 className="h2">Turkish sports news, predictions and betting tips</h2>
+              <h2 className="h2">Türk spor haberleri, tahminleri ve bahis ipuçları</h2>
             </div>
             <div className="who-text">
               <p>
-                VenusBetBahis is your home for everything in Turkish sport: match previews, expert predictions and
-                honest betting guidance across the Süper Lig, BSL basketball, Sultanlar Ligi volleyball, horse racing,
-                Formula 1, MMA and boxing.
+                VenusBetBahis, Türk sporundaki her şey için adresiniz: Süper Lig, BSL basketbol, Sultanlar Ligi
+                voleybol, at yarışı, Formula 1, MMA ve boks alanlarında maç önizlemeleri, uzman tahminleri ve dürüst
+                bahis rehberliği.
               </p>
               <p>
-                Whether you want the latest transfer news, a sharp preview before kickoff, or an IDDAA tip framed on
-                value and risk, you&apos;ll always be first in the know.
+                İster en son transfer haberlerini, ister maç öncesi keskin bir önizlemeyi, isterse değer ve riske dayalı
+                bir IDDAA ipucunu isteyin, her zaman ilk siz haberdar olursunuz.
               </p>
             </div>
           </div>
@@ -474,7 +474,7 @@ export default function Home({ posts = [] }) {
 
       <button
         className={`scroll-top${showTop ? ' show' : ''}`}
-        aria-label="Back to top"
+        aria-label="Başa dön"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       >
         ↑
