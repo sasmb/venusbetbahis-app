@@ -38,7 +38,7 @@ export default function Authors({ authors }) {
 
       <Section>
         <Container>
-          <SectionTitle>VenusSports Authors</SectionTitle>
+          <SectionTitle>VenusBetBahis Authors</SectionTitle>
           {authors.length === 0 && <p>Author profiles are coming soon.</p>}
           <ul>
             {authors.map((author) => {

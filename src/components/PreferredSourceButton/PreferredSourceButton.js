@@ -2,12 +2,12 @@ import { FaStar } from 'react-icons/fa';
 
 import styles from './PreferredSourceButton.module.scss';
 
-const DEFAULT_DOMAIN = 'venussports.live';
-const LABEL = "VenusSports'u Google'da tercih edilen kaynak seç";
+const DEFAULT_DOMAIN = 'venusbetbahis.com.tr';
+const LABEL = "VenusBetBahis'ı Google'da tercih edilen kaynak seç";
 const SUBTEXT = 'Öne çıkan haberlerde bizi daha kolay bulun.';
 
 /**
- * Prompts a signed-in reader to add VenusSports as a Google "Preferred Source"
+ * Prompts a signed-in reader to add VenusBetBahis as a Google "Preferred Source"
  * (boosts us in Top Stories + earns the "preferred" badge in AI surfaces). The
  * reader opts in themselves; this just links to Google's deeplink. Rendered on
  * article pages under the byline.

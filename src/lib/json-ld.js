@@ -203,7 +203,7 @@ export function AuthorJsonLd({ author = {} }) {
   );
 }
 
-export function LogoJsonLd({ siteTitle = 'VenusSports' } = {}) {
+export function LogoJsonLd({ siteTitle = 'VenusBetBahis' } = {}) {
   const { homepage = '' } = config;
 
   const jsonLd = {

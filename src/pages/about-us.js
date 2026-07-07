@@ -2,9 +2,9 @@ import StaticPage from 'components/StaticPage';
 
 export default function AboutUs() {
   return (
-    <StaticPage title="About Us" description="Who we are and what VenusSports covers.">
+    <StaticPage title="About Us" description="Who we are and what VenusBetBahis covers.">
       <p>
-        VenusSports is a sports and betting content publication serving readers in Turkey. We cover football, cricket,
+        VenusBetBahis is a sports and betting content publication serving readers in Turkey. We cover football, cricket,
         tennis, and the major betting markets with clear, independent analysis.
       </p>
       <h2>What we do</h2>

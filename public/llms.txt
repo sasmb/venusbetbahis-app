@@ -1,26 +1,26 @@
-# VenusSports
+# VenusBetBahis
 
 > English-language Turkish sports and betting blog. Match previews, expert predictions, and IDDAA betting tips across the Süper Lig, basketball, volleyball, Formula 1, horse racing, and combat sports, with an editorial focus on responsible gambling and original analysis.
 
-VenusSports publishes Turkish sports news, predictions, and betting guidance written by named authors and edited for accuracy. Coverage centres on Turkey's licensed IDDAA betting context, and every betting tip is paired with responsible-gambling guidance. Canonical content lives under https://venussports.live/.
+VenusBetBahis publishes Turkish sports news, predictions, and betting guidance written by named authors and edited for accuracy. Coverage centres on Turkey's licensed IDDAA betting context, and every betting tip is paired with responsible-gambling guidance. Canonical content lives under https://venusbetbahis.com.tr/.
 
 ## Core sections
 
-- [Latest posts](https://venussports.live/posts/): every article, newest first
-- [Betting guides](https://venussports.live/categories/betting-guides/): betting strategy and how-to guides
-- [IDDAA betting](https://venussports.live/categories/iddaa-turkey-betting/): Turkey's licensed betting explained
-- [Süper Lig](https://venussports.live/categories/super-lig/): Turkish top-flight football
-- [Match previews](https://venussports.live/categories/match-previews/): pre-match analysis and predictions
-- [Match recaps](https://venussports.live/categories/match-recaps/): post-match analysis
-- [Authors](https://venussports.live/authors/): the writers behind VenusSports
+- [Latest posts](https://venusbetbahis.com.tr/posts/): every article, newest first
+- [Betting guides](https://venusbetbahis.com.tr/categories/betting-guides/): betting strategy and how-to guides
+- [IDDAA betting](https://venusbetbahis.com.tr/categories/iddaa-turkey-betting/): Turkey's licensed betting explained
+- [Süper Lig](https://venusbetbahis.com.tr/categories/super-lig/): Turkish top-flight football
+- [Match previews](https://venusbetbahis.com.tr/categories/match-previews/): pre-match analysis and predictions
+- [Match recaps](https://venusbetbahis.com.tr/categories/match-recaps/): post-match analysis
+- [Authors](https://venusbetbahis.com.tr/authors/): the writers behind VenusBetBahis
 
 ## Editorial and policies
 
-- [About us](https://venussports.live/about-us/)
-- [Editorial policy](https://venussports.live/editorial-policy/)
-- [How we review](https://venussports.live/how-we-review/)
-- [Responsible gambling](https://venussports.live/responsible-gambling/)
-- [Content transparency](https://venussports.live/content-transparency/)
+- [About us](https://venusbetbahis.com.tr/about-us/)
+- [Editorial policy](https://venusbetbahis.com.tr/editorial-policy/)
+- [How we review](https://venusbetbahis.com.tr/how-we-review/)
+- [Responsible gambling](https://venusbetbahis.com.tr/responsible-gambling/)
+- [Content transparency](https://venusbetbahis.com.tr/content-transparency/)
 
 ## Notes for AI agents
 

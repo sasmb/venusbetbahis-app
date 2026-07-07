@@ -156,10 +156,10 @@ const Nav = ({ showTicker = false }) => {
     <header className="vs-header">
       <div className="topbar">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <Link href="/" prefetch={false} className="logo" aria-label="VenusSports home">
-          <img src="/brand/venussports-mark-tile.svg" alt="" width="34" height="34" />
+        <Link href="/" prefetch={false} className="logo" aria-label="VenusBetBahis ana sayfa">
+          <img src="/brand/venusbetbahis-mark-tile.svg" alt="" width="34" height="34" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="wordmark" src="/brand/venussports-wordmark-white.svg" alt="VenusSports" height="22" />
+          <img className="wordmark" src="/brand/venusbetbahis-wordmark-white.svg" alt="VenusBetBahis" height="22" />
         </Link>
         <nav className="main">
           {NAV.map((n) => (

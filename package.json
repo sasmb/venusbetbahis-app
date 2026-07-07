@@ -1,9 +1,9 @@
 {
-  "name": "venussports",
-  "homepage": "https://venussports.live",
+  "name": "venusbetbahis",
+  "homepage": "https://venusbetbahis.com.tr",
   "version": "0.1.0",
   "license": "MIT",
-  "author": "VenusSports",
+  "author": "VenusBetBahis",
   "scripts": {
     "build": "next build",
     "dev": "next dev",
@@ -53,9 +53,9 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://venussports.live"
+    "url": "https://venusbetbahis.com.tr"
   },
   "bugs": {
-    "url": "https://venussports.live"
+    "url": "https://venusbetbahis.com.tr"
   }
 }

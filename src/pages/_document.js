@@ -31,13 +31,13 @@ export default class MyDocument extends Document {
 
   render() {
     return (
-      <Html lang="en" {...this.helmetHtmlAttrComponents}>
+      <Html lang="tr" {...this.helmetHtmlAttrComponents}>
         <Head>
           {/* Warm up the connection to the WordPress image host so non-hero
               images (post-card thumbnails etc., served straight from WP) skip
               the DNS+TLS handshake on first request. */}
-          <link rel="preconnect" href="https://venussports.live" crossOrigin="" />
-          <link rel="dns-prefetch" href="https://venussports.live" />
+          <link rel="preconnect" href="https://venusbetbahis.com.tr" crossOrigin="" />
+          <link rel="dns-prefetch" href="https://venusbetbahis.com.tr" />
           {this.helmetHeadComponents}
         </Head>
         <body {...this.helmetBodyAttrComponents}>

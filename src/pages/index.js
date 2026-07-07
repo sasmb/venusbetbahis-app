@@ -11,8 +11,8 @@ import { REVALIDATE_CONTENT } from 'lib/isr';
 import Nav from 'components/Nav';
 import Footer from 'components/Footer';
 
-// Homepage ported from docs/venussports-landing.html, faithful to the design
-// system, wired to real WordPress posts + the VenusSports category taxonomy.
+// Homepage ported from docs/venusbetbahis-landing.html, faithful to the design
+// system, wired to real WordPress posts + the VenusBetBahis category taxonomy.
 
 const CHIPS = [
   'All',
@@ -44,17 +44,17 @@ function fmtDate(d) {
   }
 }
 const catOf = (p) => p?.categories?.[0]?.name || 'News';
-const authorOf = (p) => p?.author?.name || 'VenusSports';
+const authorOf = (p) => p?.author?.name || 'VenusBetBahis';
 
 export default function Home({ posts = [] }) {
-  const { metadata = {}, homepage = 'https://venussports.live' } = useSite();
-  const { title = 'VenusSports' } = metadata;
+  const { metadata = {}, homepage = 'https://venusbetbahis.com.tr' } = useSite();
+  const { title = 'VenusBetBahis' } = metadata;
   const router = useRouter();
   const canonical = `${homepage}${router.asPath}`;
   const ogImage = `${homepage}/android-chrome-512x512.png`;
-  const pageTitle = 'VenusSports: Turkish Sports News, Predictions & Betting Tips';
+  const pageTitle = 'VenusBetBahis: Turkish Sports News, Predictions & Betting Tips';
   const pageDesc =
-    'VenusSports: every matchup, one place. Match previews, expert predictions and honest IDDAA betting tips across Süper Lig, basketball, volleyball and more.';
+    'VenusBetBahis: every matchup, one place. Match previews, expert predictions and honest IDDAA betting tips across Süper Lig, basketball, volleyball and more.';
 
   const [chip, setChip] = useState(0);
   const [showTop, setShowTop] = useState(false);
@@ -75,7 +75,7 @@ export default function Home({ posts = [] }) {
         <meta name="description" content={pageDesc} />
         <link rel="canonical" href={canonical} />
         <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="VenusSports" />
+        <meta property="og:site_name" content="VenusBetBahis" />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDesc} />
         <meta property="og:url" content={canonical} />
@@ -360,7 +360,7 @@ export default function Home({ posts = [] }) {
                       </span>
                       <h3>Publish drafts to populate the blog grid</h3>
                       <div className="meta">
-                        <span>VenusSports</span>
+                        <span>VenusBetBahis</span>
                         <span>Jun 2026</span>
                       </div>
                     </div>
@@ -456,9 +456,9 @@ export default function Home({ posts = [] }) {
             </div>
             <div className="who-text">
               <p>
-                VenusSports is your home for everything in Turkish sport: match previews, expert predictions and honest
-                betting guidance across the Süper Lig, BSL basketball, Sultanlar Ligi volleyball, horse racing, Formula
-                1, MMA and boxing.
+                VenusBetBahis is your home for everything in Turkish sport: match previews, expert predictions and
+                honest betting guidance across the Süper Lig, BSL basketball, Sultanlar Ligi volleyball, horse racing,
+                Formula 1, MMA and boxing.
               </p>
               <p>
                 Whether you want the latest transfer news, a sharp preview before kickoff, or an IDDAA tip framed on

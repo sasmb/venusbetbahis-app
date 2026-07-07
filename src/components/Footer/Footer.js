@@ -11,7 +11,7 @@ const Footer = () => {
         <div className="foot-grid">
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="foot-logo" src="/brand/venussports-wordmark-white.svg" alt="VenusSports" height="26" />
+            <img className="foot-logo" src="/brand/venusbetbahis-wordmark-white.svg" alt="VenusBetBahis" height="26" />
             <h2>About Us</h2>
             <div className="foot-cols2">
               <ul>
@@ -39,7 +39,7 @@ const Footer = () => {
                   <Link href="/content-transparency/">Content Transparency</Link>
                 </li>
                 <li>
-                  <Link href="/authors/">VenusSports Authors</Link>
+                  <Link href="/authors/">VenusBetBahis Authors</Link>
                 </li>
               </ul>
             </div>
@@ -100,7 +100,7 @@ const Footer = () => {
           <div className="resp-bar">
             <span className="age">18+</span>
             <p>
-              Gambling involves risk. Please gamble responsibly. VenusSports is an independent sports news and betting
+              Gambling involves risk. Please gamble responsibly. VenusBetBahis is an independent sports news and betting
               information site. IDDAA (Şans Girişim) is the only state-licensed betting operator in Turkey. If you or
               someone you know has a gambling problem, free support is available from Türkiye Yeşilay / YEDAM on{' '}
               <b>ALO 115</b> (yesilay.org.tr). 18+ only.
@@ -113,9 +113,9 @@ const Footer = () => {
             <span>Gamble Responsibly</span>
           </div>
           <p className="copy">
-            © VenusSports 2026. All rights reserved.
+            © VenusBetBahis 2026. All rights reserved.
             <br />
-            VenusSports is an independent sports news and betting information site.
+            VenusBetBahis is an independent sports news and betting information site.
             <br />
             Odds are correct at time of publishing and subject to change. Nothing on this site is financial advice.
             Always bet within your means.

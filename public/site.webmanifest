@@ -1,7 +1,7 @@
 {
   "name": "VenusBetBahis",
   "short_name": "VenusBet",
-  "description": "Turkish sports news, predictions and IDDAA betting tips.",
+  "description": "Türk spor haberleri, tahminler ve IDDAA bahis ipuçları.",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",

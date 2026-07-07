@@ -23,11 +23,11 @@ const inter = Inter({
 // of fetching it (and recentPosts/categories/menus, which nothing reads anymore)
 // on every request. This keeps every page Automatic-Static-Optimized.
 const SITE_METADATA = {
-  title: 'VenusSports',
-  siteTitle: 'VenusSports',
+  title: 'VenusBetBahis',
+  siteTitle: 'VenusBetBahis',
   description:
-    'VenusSports: Turkish sports news, match previews, expert predictions and honest IDDAA betting tips across the Süper Lig, basketball, volleyball, horse racing, Formula 1 and more.',
-  language: 'en',
+    'VenusBetBahis: Türkiye için spor haberleri, maç önizlemeleri, uzman tahminler ve dürüst IDDAA bahis ipuçları. Süper Lig, basketbol, voleybol, at yarışı, Formula 1 ve daha fazlası.',
+  language: 'tr',
 };
 
 function App({ Component, pageProps = {} }) {

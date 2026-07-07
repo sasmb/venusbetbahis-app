@@ -79,7 +79,7 @@ export default function Post({ post, socialImage, related }) {
 
   if (process.env.WORDPRESS_PLUGIN_SEO !== true) {
     // Layout's Helmet titleTemplate already appends "- <site>", so feed it the
-    // bare title to avoid a doubled "Title - VenusSports - VenusSports".
+    // bare title to avoid a doubled "Title - VenusBetBahis - VenusBetBahis".
     // Social cards still want the full branded title.
     const fullTitle = `${title} - ${siteMetadata.title}`;
     metadata.title = title;
