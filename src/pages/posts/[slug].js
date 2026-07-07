@@ -73,7 +73,7 @@ export default function Post({ post, socialImage, related }) {
     metadata: {
       ...post,
       title: metaTitle,
-      description: description || cleanedExcerpt || post.og?.description || `Read more about ${title}`,
+      description: description || cleanedExcerpt || post.og?.description || `${title} hakkında daha fazla bilgi`,
     },
   });
 
@@ -155,15 +155,15 @@ export default function Post({ post, socialImage, related }) {
 
       <Section className={styles.postFooter}>
         <Container>
-          <p className={styles.postModified}>Last updated on {formatDate(modified)}.</p>
+          <p className={styles.postModified}>Son güncelleme: {formatDate(modified)}.</p>
           {Array.isArray(relatedPostsList) && relatedPostsList.length > 0 && (
             <div className={styles.relatedPosts}>
               {relatedPostsTitle.name ? (
                 <span>
-                  More from <Link href={relatedPostsTitle.link}>{relatedPostsTitle.name}</Link>
+                  Daha fazla: <Link href={relatedPostsTitle.link}>{relatedPostsTitle.name}</Link>
                 </span>
               ) : (
-                <span>More Posts</span>
+                <span>Diğer Yazılar</span>
               )}
               <ul>
                 {relatedPostsList.map((post) => (

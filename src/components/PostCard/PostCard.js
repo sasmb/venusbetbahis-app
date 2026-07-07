@@ -34,7 +34,7 @@ const PostCard = ({ post, options = {} }) => {
 
   return (
     <div className={postCardStyle}>
-      {isSticky && <FaMapPin aria-label="Sticky Post" />}
+      {isSticky && <FaMapPin aria-label="Sabitlenmiş yazı" />}
       {post.categories?.[0]?.name && <CategoryMarker label={post.categories[0].name} />}
       <Link href={postPathBySlug(slug)}>
         <h3

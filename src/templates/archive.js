@@ -18,7 +18,7 @@ import styles from 'styles/templates/Archive.module.scss';
 const DEFAULT_POST_OPTIONS = {};
 
 export default function TemplateArchive({
-  title = 'Archive',
+  title = 'Arşiv',
   Title,
   posts,
   postOptions = DEFAULT_POST_OPTIONS,
@@ -75,7 +75,7 @@ export default function TemplateArchive({
 
       <Section>
         <Container>
-          <SectionTitle>Posts</SectionTitle>
+          <SectionTitle>Yazılar</SectionTitle>
           {Array.isArray(posts) && (
             <>
               <ul className={styles.posts}>

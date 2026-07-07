@@ -29,10 +29,10 @@ const Metadata = ({ className, author, date, categories, options = DEFAULT_METAD
                 width={author.avatar.width}
                 height={author.avatar.height}
                 src={author.avatar.url}
-                alt="Author Avatar"
+                alt="Yazar avatarı"
               />
             )}
-            By{' '}
+            Yazan{' '}
             <Link href={authorPathByName(author.name)} rel="author">
               {author.name}
             </Link>
@@ -51,7 +51,7 @@ const Metadata = ({ className, author, date, categories, options = DEFAULT_METAD
           {compactCategories && (
             <p title={categories.map(({ name }) => name).join(', ')}>
               <Link href={categoryPathBySlug(categories[0].slug)}>{categories[0].name}</Link>
-              {categories.length > 1 && ' and more'}
+              {categories.length > 1 && ' ve daha fazlası'}
             </p>
           )}
           {!compactCategories && (
@@ -69,7 +69,7 @@ const Metadata = ({ className, author, date, categories, options = DEFAULT_METAD
       )}
       {isSticky && (
         <li className={styles.metadataSticky}>
-          <FaMapPin aria-label="Sticky Post" />
+          <FaMapPin aria-label="Sabitlenmiş yazı" />
         </li>
       )}
     </ul>

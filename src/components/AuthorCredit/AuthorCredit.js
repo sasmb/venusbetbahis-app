@@ -5,7 +5,7 @@ const AuthorCredit = ({ name, role, updated }) => {
     <span className={styles.credit}>
       <span className={styles.name}>{name}</span>
       {role && <span className={styles.role}>{role}</span>}
-      {updated && <span className={styles.date}>Last updated: {updated}</span>}
+      {updated && <span className={styles.date}>Son güncelleme: {updated}</span>}
     </span>
   );
 };

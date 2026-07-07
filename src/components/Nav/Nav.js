@@ -261,11 +261,11 @@ const Nav = ({ showTicker = false }) => {
             {[0, 1].map((dup) => (
               <span key={dup} style={{ display: 'inline-flex' }}>
                 <span className="tk">
-                  <span className="lg">World Cup · FT</span>
-                  <span className="sc tnum">TÜR 3-2 USA</span>
+                  <span className="lg">Dünya Kupası · Bitti</span>
+                  <span className="sc tnum">TÜR 3-2 ABD</span>
                 </span>
                 <span className="tk">
-                  <span className="lg">World Cup · R32 · 30 Jun</span>
+                  <span className="lg">Dünya Kupası · Son 32 · 30 Haz</span>
                   <span className="sc">FRA vs SWE</span>
                 </span>
                 <span className="tk">
@@ -273,16 +273,16 @@ const Nav = ({ showTicker = false }) => {
                   <span className="sc">Bay Nalçakan</span>
                 </span>
                 <span className="tk">
-                  <span className="lg">F1 · 5 Jul</span>
-                  <span className="sc">British GP</span>
+                  <span className="lg">F1 · 5 Tem</span>
+                  <span className="sc">İngiltere GP</span>
                 </span>
                 <span className="tk">
-                  <span className="lg">UFC 329 · 11 Jul</span>
+                  <span className="lg">UFC 329 · 11 Tem</span>
                   <span className="sc">McGregor v Holloway</span>
                 </span>
                 <span className="tk">
                   <span className="lg">Süper Lig</span>
-                  <span className="sc">New season · Aug</span>
+                  <span className="sc">Yeni sezon · Ağu</span>
                 </span>
               </span>
             ))}

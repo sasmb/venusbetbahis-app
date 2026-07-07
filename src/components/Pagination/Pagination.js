@@ -53,30 +53,30 @@ const Pagination = ({ pagesCount, currentPage, basePath, addCanonical = true }) 
         {hasNextPage && <link rel="next" href={`${homepage}${path}${currentPage + 1}`} />}
       </Helmet>
 
-      <nav className={styles.nav} role="navigation" aria-label="Pagination Navigation">
+      <nav className={styles.nav} role="navigation" aria-label="Sayfalama gezinmesi">
         {hasPreviousPage && (
-          <Link className={styles.prev} href={`${path}${currentPage - 1}`} aria-label="Goto Previous Page">
-            <PreviousIcon /> Previous
+          <Link className={styles.prev} href={`${path}${currentPage - 1}`} aria-label="Önceki sayfa">
+            <PreviousIcon /> Önceki
           </Link>
         )}
 
         <ul className={styles.pages}>
           {hasPrevDots && (
             <li className={styles.dots}>
-              <Dots aria-label={`Navigation to pages 1-${pages[0] - 1} hidden`} />
+              <Dots aria-label={`1-${pages[0] - 1} arası sayfalar gizli`} />
             </li>
           )}
           {pages.map((page) => {
             const active = page === currentPage;
             return active ? (
               <li key={page}>
-                <span className={styles.active} aria-label={`Current Page, Page ${page}`} aria-current="true">
+                <span className={styles.active} aria-label={`Geçerli sayfa, Sayfa ${page}`} aria-current="true">
                   {page}
                 </span>
               </li>
             ) : (
               <li key={page}>
-                <Link href={`${path}${page}`} aria-label={`Goto Page ${page}`}>
+                <Link href={`${path}${page}`} aria-label={`Sayfa ${page}`}>
                   <span>{page}</span>
                 </Link>
               </li>
@@ -84,14 +84,14 @@ const Pagination = ({ pagesCount, currentPage, basePath, addCanonical = true }) 
           })}
           {hasNextDots && (
             <li className={styles.dots}>
-              <Dots aria-label={`Navigation to pages ${pages[pages.length - 1] + 1}-${pagesCount} hidden`} />
+              <Dots aria-label={`${pages[pages.length - 1] + 1}-${pagesCount} arası sayfalar gizli`} />
             </li>
           )}
         </ul>
 
         {hasNextPage && (
-          <Link className={styles.next} href={`${path}${currentPage + 1}`} aria-label="Goto Next Page">
-            Next <NextIcon />
+          <Link className={styles.next} href={`${path}${currentPage + 1}`} aria-label="Sonraki sayfa">
+            Sonraki <NextIcon />
           </Link>
         )}
       </nav>

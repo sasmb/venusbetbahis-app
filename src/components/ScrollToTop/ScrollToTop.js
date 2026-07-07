@@ -20,7 +20,7 @@ const ScrollToTop = () => {
   return (
     <button
       type="button"
-      aria-label="Scroll to top"
+      aria-label="Yukarı çık"
       className={`${styles.scrollTop} ${show ? styles.show : ''}`}
       onClick={handleClick}
     >

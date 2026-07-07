@@ -14,7 +14,7 @@ export default function Author({ user, posts }) {
     metadata: {
       ...user,
       title,
-      description: description || user.og?.description || `Read ${posts.length} posts from ${name}`,
+      description: description || user.og?.description || `${name} yazarına ait ${posts.length} yazı`,
     },
   });
 
@@ -45,7 +45,7 @@ export default function Author({ user, posts }) {
           linkedIn && (
             <p>
               <a href={linkedIn} target="_blank" rel="noopener noreferrer me">
-                {name} on LinkedIn
+                LinkedIn&apos;de {name}
               </a>
             </p>
           )
