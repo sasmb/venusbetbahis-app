@@ -167,7 +167,7 @@ export default function Home({ posts = [] }) {
                   {featured ? stripHtml(featured.title).toUpperCase() : 'KNOW THE GAME BEFORE THE WHISTLE BLOWS'}
                 </span>
                 <span className="wm">
-                  Venus<span className="r">Sports</span> · Gamble Responsibly
+                  Venus<span className="r">BetBahis</span> · Gamble Responsibly
                 </span>
               </div>
               <div className="feat-content">
