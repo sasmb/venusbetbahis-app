@@ -1,21 +1,31 @@
 :root {
-  // Brand
-  --red: #e81d19;
-  --navy: #023549;
-  --red-tile: #db2925;
+  // Brand — VenusBetBahis (Royal Purple + Gold). Legacy --red/--navy/--bone/--red-tile
+  // names are kept as aliases so existing components keep resolving; new semantic
+  // names (--purple/--ink/--cream/--gold) are the canonical ones going forward.
+  --purple: #5b2a86;
+  --purple-dark: #4a2170;
+  --gold: #f5b819;
+  --gold-tile: #f5b819;
+  --ink: #1e1233;
+  --cream: #f6f2ec;
+
+  // Aliases (legacy names → VBB values)
+  --red: #5b2a86; /* was #e81d19 — now purple, the primary accent */
+  --navy: #1e1233; /* was #023549 — now ink plum, the dark surface */
+  --red-tile: #f5b819; /* was #db2925 — now the gold logo tile */
+  --bone: #f6f2ec; /* was #f4f1ea — now cream */
 
   // Neutrals
-  --bone: #f4f1ea;
   --white: #ffffff;
-  --ink-900: #0e1a22;
-  --ink-600: #54616a;
-  --ink-400: #5c7086; /* darkened from #8a949b to meet WCAG AA (was ~2.9:1 on white; now ~5:1) */
-  --line: #e4e0d7;
+  --ink-900: #160c26;
+  --ink-600: #5e5470;
+  --ink-400: #9182a8;
+  --line: #e5def0;
 
   // Functional (status only)
-  --live: #16a36a;
-  --odds: #f2a33c;
-  --loss: #c8341c;
+  --live: #22a06b;
+  --odds: #f5b819;
+  --loss: #dc3b34;
 
   // Radius
   --radius: 8px;
