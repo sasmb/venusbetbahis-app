@@ -1,0 +1,24 @@
+.tag {
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  display: inline-block;
+}
+
+.sport {
+  background: var(--bone);
+  color: var(--navy);
+}
+
+.live {
+  background: var(--live);
+  color: #fff;
+}
+
+.excl {
+  background: var(--red);
+  color: #fff;
+}

@@ -1,0 +1,37 @@
+:root {
+  // Brand
+  --red: #e81d19;
+  --navy: #023549;
+  --red-tile: #db2925;
+
+  // Neutrals
+  --bone: #f4f1ea;
+  --white: #ffffff;
+  --ink-900: #0e1a22;
+  --ink-600: #54616a;
+  --ink-400: #5c7086; /* darkened from #8a949b to meet WCAG AA (was ~2.9:1 on white; now ~5:1) */
+  --line: #e4e0d7;
+
+  // Functional (status only)
+  --live: #16a36a;
+  --odds: #f2a33c;
+  --loss: #c8341c;
+
+  // Radius
+  --radius: 8px;
+  --radius-card: 12px;
+  --radius-pill: 999px;
+
+  // Spacing (8px grid)
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  // Type
+  --font: var(--font-inter), "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}

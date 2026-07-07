@@ -1,0 +1,20 @@
+{
+  "name": "VenusSports",
+  "short_name": "VenusSports",
+  "description": "Turkish sports news, predictions and IDDAA betting tips.",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#023549",
+  "background_color": "#F4F1EA",
+  "display": "standalone"
+}

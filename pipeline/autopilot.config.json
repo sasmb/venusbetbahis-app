@@ -1,0 +1,40 @@
+{
+  "_comment": "Strategy settings for the autopilot (pipeline/autopilot.mjs). This is where 'growing the RIGHT way as a new blog' is encoded. Edit these, not the code.",
+
+  "publish_mode": "auto_hold_unverified",
+  "_publish_mode_options": "draft | auto_hold_unverified | auto_all. 'auto_hold_unverified' publishes live but holds any page with an UNVERIFIED fact flag for human review.",
+
+  "foundation_first": {
+    "enabled": true,
+    "_comment": "For a YMYL betting site, Google checks who you are before trusting content. These must be LIVE before the autopilot publishes articles. Autopilot refuses to publish content until these are published.",
+    "required_live_pages": ["about-us", "editorial-policy", "how-we-review", "responsible-gambling"],
+    "require_authors": true
+  },
+
+  "strategy": {
+    "mode": "depth_first",
+    "_comment": "depth_first = finish the active hubs before opening new sports. This is the fix for the 'one post per category' spread-too-thin mistake.",
+    "active_hubs": ["B", "A", "C"],
+    "_active_hubs_comment": "Grow these to completion first. B (legal IDDAA education, low KD = winnable) is the credibility core; A (Süper Lig) is volume + freshness; C (safety) is the differentiated, link-earning angle. Do NOT spread across volleyball/F1/horse-racing/MMA until these three clusters are deep.",
+    "finish_tier_before_next": true,
+    "fixture_override": true,
+    "_fixture_override_comment": "A marquee Süper Lig fixture within 48h overrides the queue with a preview; a just-finished one triggers a recap. Freshness beats queue order."
+  },
+
+  "pacing": {
+    "_comment": "A brand-new domain that dumps many posts/day looks manipulative and pages index poorly. Ramp volume as the domain ages. days_live is measured from launch_date.",
+    "launch_date": null,
+    "ramp": [
+      { "until_day": 14, "posts_per_run": 1 },
+      { "until_day": 45, "posts_per_run": 1 },
+      { "until_day": 90, "posts_per_run": 2 },
+      { "until_day": 99999, "posts_per_run": 3 }
+    ],
+    "min_hours_between_posts": 6
+  },
+
+  "links": {
+    "internal_link_required": true,
+    "_comment": "Every spoke links to its hub pillar and vice-versa — the internal-link structure IS the topical-authority signal. Off-site links via link-engine/ (quarterly data assets)."
+  }
+}

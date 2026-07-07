@@ -1,0 +1,29 @@
+.credit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: var(--bone);
+  border-radius: var(--radius-pill);
+  padding: var(--space-2) var(--space-4);
+  flex-wrap: wrap;
+}
+
+.name {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--navy);
+}
+
+.role {
+  background: var(--navy);
+  color: #fff;
+  font-weight: 500;
+  font-size: 12px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+}
+
+.date {
+  font-size: 14px;
+  color: var(--ink-400);
+}

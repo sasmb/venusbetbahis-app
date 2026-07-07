@@ -1,0 +1,93 @@
+.footer {
+  background: var(--navy);
+  color: #9fb2bc;
+  padding: var(--space-12) 0 var(--space-8);
+
+  a {
+    color: #9fb2bc;
+    text-decoration: none;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+}
+
+.footerMenu {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footerMenuColumns {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-8);
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.footerMenuTitle {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--red);
+  display: inline-block;
+}
+
+.footerMenuItems {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+
+  li {
+    margin-bottom: var(--space-2);
+  }
+}
+
+.footerCompliance {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin-top: var(--space-8);
+  padding-top: var(--space-8);
+}
+
+.complianceRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.ageBadge {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 13px;
+}
+
+.complianceText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.footerLegal {
+  text-align: center;
+  margin-top: var(--space-8);
+  font-size: 14px;
+}

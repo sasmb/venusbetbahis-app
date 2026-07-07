@@ -1,0 +1,33 @@
+{
+  "updated": "2026-07-02",
+  "source_note": "Licensed operators are the authorised Spor Toto / IDDAA sales channels in Turkey. Verify against the official Spor Toto Teşkilat Başkanlığı list before each republish.",
+  "licensed": [
+    {
+      "name": "Nesine",
+      "domain": "nesine.com",
+      "channel": "IDDAA (online)"
+    },
+    {
+      "name": "Misli",
+      "domain": "misli.com",
+      "channel": "IDDAA (online)"
+    },
+    {
+      "name": "Bilyoner",
+      "domain": "bilyoner.com",
+      "channel": "IDDAA (online)"
+    },
+    {
+      "name": "Tuttur",
+      "domain": "tuttur.com",
+      "channel": "IDDAA (online)"
+    },
+    {
+      "name": "Spor Toto (bayi)",
+      "domain": "sportoto.gov.tr",
+      "channel": "State / retail"
+    }
+  ],
+  "blocked_domains_count": 0,
+  "blocked_note": "Update the count from the latest BTK blocking data at republish time. Do not list individual domains."
+}
