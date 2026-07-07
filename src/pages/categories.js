@@ -17,14 +17,14 @@ import styles from 'styles/pages/Categories.module.scss';
 export default function Categories({ categories }) {
   const { metadata = {} } = useSite();
   const { title: siteTitle } = metadata;
-  const title = 'Categories';
+  const title = 'Kategoriler';
   const slug = 'categories';
-  let metaDescription = `Read ${categories.length} categories at ${siteTitle}.`;
+  let metaDescription = `${siteTitle} sitesinde ${categories.length} kategori.`;
 
   return (
     <Layout>
       <Helmet>
-        <title>Categories</title>
+        <title>Kategoriler</title>
         <meta name="description" content={metaDescription} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={metaDescription} />
@@ -34,13 +34,13 @@ export default function Categories({ categories }) {
 
       <Header>
         <Container>
-          <h1>Categories</h1>
+          <h1>Kategoriler</h1>
         </Container>
       </Header>
 
       <Section>
         <Container>
-          <SectionTitle>All Categories</SectionTitle>
+          <SectionTitle>Tüm Kategoriler</SectionTitle>
           <ul className={styles.categories}>
             {categories.map((category) => {
               return (

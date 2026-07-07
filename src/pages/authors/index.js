@@ -15,14 +15,14 @@ import SectionTitle from 'components/SectionTitle';
 export default function Authors({ authors }) {
   const { metadata = {} } = useSite();
   const { title: siteTitle } = metadata;
-  const title = 'Authors';
+  const title = 'Yazarlar';
   const slug = 'authors';
-  const metaDescription = `Meet the writers behind ${siteTitle}: Turkish sports and betting coverage you can trust.`;
+  const metaDescription = `${siteTitle} yazarlarıyla tanışın: güvenebileceğiniz Türk spor ve bahis içerikleri.`;
 
   return (
     <Layout>
       <Helmet>
-        <title>Authors</title>
+        <title>Yazarlar</title>
         <meta name="description" content={metaDescription} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={metaDescription} />
@@ -32,14 +32,14 @@ export default function Authors({ authors }) {
 
       <Header>
         <Container>
-          <h1>Authors</h1>
+          <h1>Yazarlar</h1>
         </Container>
       </Header>
 
       <Section>
         <Container>
-          <SectionTitle>VenusBetBahis Authors</SectionTitle>
-          {authors.length === 0 && <p>Author profiles are coming soon.</p>}
+          <SectionTitle>VenusBetBahis Yazarları</SectionTitle>
+          {authors.length === 0 && <p>Yazar profilleri yakında eklenecek.</p>}
           <ul>
             {authors.map((author) => {
               return (

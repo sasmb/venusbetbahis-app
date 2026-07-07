@@ -1,39 +1,35 @@
-# VenusSports — Project Context (read this first)
+# VenusBetBahis — Project Context (read this first)
 
-VenusSports (https://venussports.live) is an English-language Turkish sports + betting blog:
-headless WordPress (WPGraphQL) + Next.js. The content engine researches Turkish sport, writes
-SEO posts, and pushes them to WordPress **as drafts** for human review.
+VenusBetBahis is a Turkish-language sports + betting site: a re-themed fork of VenusSports
+(same headless WordPress + WPGraphQL + Next.js architecture, same Turkish market and IDDAA
+context). Sister brand, different identity.
 
-## Start every session by reading these
-1. **`docs/content-strategy.md`** — the full operating manual (Content Brain): two-pillar SEO
-   strategy, post types, keyword/brief workflow, anti-AI writing voice, publishing, the daily
-   session workflow. This is the source of truth.
-2. **`docs/SESSION-HANDOFF.md`** — current state and what to do next (updated each session).
-3. **`docs/venussports-design-system.md`** — brand/design (Inter, navy `#023549` + red `#E81D19`).
+## Brand
+- **Design:** Inter font, Royal Purple `#5B2A86` (primary accent), Gold `#F5B819` (logo tile
+  ONLY, never a background wash or primary accent), Ink Plum `#1E1233` (dark surfaces/text),
+  Cream `#F6F2EC` (page background). Tokens in `src/styles/settings/_tokens.scss`.
+  Full spec: `../venusbetbahis-brand/venusbet-design-system.md`.
+- **Language:** Turkish. `<html lang="tr">`, `SITE_METADATA.language = 'tr'`. All UI + content Turkish.
+- **Taxonomy:** betting-led (the name is "Bahis"). Betting/IDDAA hubs lead; sports secondary.
+  Finalized when the backend is built.
+- **No em-dashes** (— / –) in any content. House anti-AI rule; use commas/periods/parentheses.
 
-## Hard rules
-- **Drafts only.** Never publish directly; a human reviews and publishes. (`status: "draft"`)
-- **Keyword brief before writing** every post → save to `docs/briefs/{date}-{slug}.md`.
-- **Mandatory in every post:** focus keyword, IDDAA context, the responsible-gambling block,
-  named author byline, featured image, meta description, design-system styling.
-- Never present API-Sports 2022–2024 data as the current season (see Data sources below).
-- Write so it doesn't read as AI (see the Writing Style section of the operating manual).
+## Market & compliance (same as VenusSports)
+- Turkey-focused, IDDAA context throughout.
+- Responsible gambling: **18+, Türkiye Yeşilay Cemiyeti, YEDAM, ALO 115, yesilay.org.tr**.
+  NEVER introduce UK/US compliance (no begambleaware, no 1-800-GAMBLER, no 21+).
 
-## Key facts
-- **Credentials** are in `.env.local` (gitignored): `WP_USER`/`WP_APP_PASSWORD` (WordPress App
-  Password), `API_SPORTS_KEY` (+ endpoints). Run scripts with `node --env-file=.env.local …`.
-- **Publishing:** WordPress REST `https://venussports.live/wp-json/wp/v2` (confirmed working), or
-  the configured **`wordpress` MCP server**. Resolve categories by slug → id.
-- **Data sources:** web search = live/current (use first, always). API-Sports = historical
-  backbone only (Free plan: seasons 2022–2024, no `last`/`next` params, 100 req/day).
-- **Tools available in this session** (from `.claude/settings.local.json`): the **`claude-seo`**
-  and **`claude-blog`** plugins, and the **`wordpress` MCP server**. Use these for on-page SEO,
-  schema, and content optimization.
-- **Author personas** (pen names, create as WP users): Emre Demir (Senior Sports Writer) and
-  Deniz Yılmaz (Sports & Betting Editor, fact-checker). Until created, posts byline in-body.
-- **Featured images:** generate on-brand with `node --env-file=.env.local scripts/generate-featured-images.mjs`.
+## Architecture
+- Headless: WordPress backend (content) + Next.js frontend (`src/`) reading it via WPGraphQL
+  (`WORDPRESS_GRAPHQL_ENDPOINT`). Content (posts/categories/authors) lives in WordPress.
+- **Backend does not exist yet.** Build/render-time WordPress fetches are wrapped to fail soft
+  (empty content) so the branded site renders offline. Nav uses a betting-led Turkish
+  placeholder (`src/lib/menus.js` `createMenuFromCategories` fallback) until real categories exist.
+- Keep Automatic Static Optimization: do NOT add `getInitialProps` to `_app.js`.
+  `SITE_METADATA` is a static constant.
 
-## Taxonomy (live, 3 parents + 10 children)
-Sports → super-lig · basketball-bsl · volleyball-sultanlar-ligi · horse-racing-tjk · formula-1 ·
-mma-boxing. Betting → betting-guides · iddaa-turkey-betting. Match Center → match-previews ·
-match-recaps. Repair with `node --env-file=.env.local scripts/create-categories.mjs`.
+## Status
+Milestone 1 (branded site, local) is built: purple/gold re-theme, VB logos/favicons, Turkish
+chrome + trust pages, betting-led placeholder nav. Run `pnpm dev` → http://localhost:3000.
+Next milestones: pipeline fork, WordPress backend + `.tr` domain, author roster, content.
+Plan: `../docs/superpowers/plans/2026-07-07-venusbetbahis-m1-branded-site.md`.

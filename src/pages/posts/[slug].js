@@ -109,7 +109,7 @@ export default function Post({ post, socialImage, related }) {
       <Header>
         <Breadcrumbs
           breadcrumbs={[
-            { id: 'home', title: 'Home', uri: '/' },
+            { id: 'home', title: 'Ana Sayfa', uri: '/' },
             ...(categories?.[0]
               ? [{ id: 'category', title: categories[0].name, uri: categoryPathBySlug(categories[0].slug) }]
               : []),

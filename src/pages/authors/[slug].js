@@ -37,8 +37,8 @@ export default function Author({ user, posts }) {
         slug={slug}
         metadata={metadata}
         breadcrumbs={[
-          { id: 'home', title: 'Home', uri: '/' },
-          { id: 'authors', title: 'Authors', uri: '/authors/' },
+          { id: 'home', title: 'Ana Sayfa', uri: '/' },
+          { id: 'authors', title: 'Yazarlar', uri: '/authors/' },
           { id: 'author', title: name },
         ]}
         headerExtra={

@@ -24,7 +24,7 @@ export default function Category({ category, posts }) {
       slug={slug}
       metadata={metadata}
       breadcrumbs={[
-        { id: 'home', title: 'Home', uri: '/' },
+        { id: 'home', title: 'Ana Sayfa', uri: '/' },
         { id: slug, title: name },
       ]}
     />

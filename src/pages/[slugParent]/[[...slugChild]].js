@@ -58,7 +58,11 @@ export default function Page({ page, breadcrumbs }) {
       />
       {hasBreadcrumbs && (
         <BreadcrumbListJsonLd
-          breadcrumbs={[{ id: 'home', title: 'Home', uri: '/' }, ...breadcrumbs, { id: 'current', title: page?.title }]}
+          breadcrumbs={[
+            { id: 'home', title: 'Ana Sayfa', uri: '/' },
+            ...breadcrumbs,
+            { id: 'current', title: page?.title },
+          ]}
         />
       )}
 
