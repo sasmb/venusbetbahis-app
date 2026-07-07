@@ -11,19 +11,19 @@ export default function Custom500() {
   return (
     <Layout>
       <Helmet>
-        <title>500 - Internal Error</title>
+        <title>500 - Bir Hata Oluştu</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <Section>
         <Container className={styles.center}>
-          <h1>Internal Error</h1>
+          <h1>Bir Hata Oluştu</h1>
           <p className={styles.errorCode}>500</p>
           <p className={styles.errorMessage}>
-            Uh oh, something went wrong. Please try refreshing the page or clearing site data. If the problem persists,
-            reach out to let us know!
+            Bir şeyler ters gitti. Lütfen sayfayı yenilemeyi veya site verilerini temizlemeyi deneyin. Sorun devam
+            ederse, bize ulaşarak bildirin.
           </p>
           <p>
-            <Link href="/">Go back home</Link>
+            <Link href="/">Ana sayfaya dön</Link>
           </p>
         </Container>
       </Section>

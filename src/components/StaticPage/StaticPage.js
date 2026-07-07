@@ -28,7 +28,7 @@ const StaticPage = ({ title, description, children }) => {
         <Container>
           <Breadcrumbs
             breadcrumbs={[
-              { id: 'home', title: 'Home', uri: '/' },
+              { id: 'home', title: 'Ana Sayfa', uri: '/' },
               { id: 'page', title },
             ]}
           />

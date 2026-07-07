@@ -11,16 +11,16 @@ export default function Custom404() {
   return (
     <Layout>
       <Helmet>
-        <title>404 - Page Not Found</title>
+        <title>404 - Sayfa Bulunamadı</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <Section>
         <Container className={styles.center}>
-          <h1>Page Not Found</h1>
+          <h1>Sayfa Bulunamadı</h1>
           <p className={styles.errorCode}>404</p>
-          <p className={styles.errorMessage}>The page you were looking for could not be found.</p>
+          <p className={styles.errorMessage}>Aradığınız sayfa taşınmış veya kaldırılmış olabilir.</p>
           <p>
-            <Link href="/">Go back home</Link>
+            <Link href="/">Ana sayfaya dön</Link>
           </p>
         </Container>
       </Section>

@@ -12,28 +12,28 @@ import { postPathBySlug } from 'lib/posts';
 
 const NAV = [
   {
-    label: 'Sports',
+    label: 'Spor',
     items: [
       ['Süper Lig', '/categories/super-lig/'],
-      ['Basketball (BSL)', '/categories/basketball-bsl/'],
-      ['Volleyball', '/categories/volleyball-sultanlar-ligi/'],
-      ['Horse Racing (TJK)', '/categories/horse-racing-tjk/'],
+      ['Basketbol (BSL)', '/categories/basketball-bsl/'],
+      ['Voleybol', '/categories/volleyball-sultanlar-ligi/'],
+      ['At Yarışı (TJK)', '/categories/horse-racing-tjk/'],
       ['Formula 1', '/categories/formula-1/'],
-      ['MMA & Boxing', '/categories/mma-boxing/'],
+      ['MMA & Boks', '/categories/mma-boxing/'],
     ],
   },
   {
-    label: 'Betting',
+    label: 'Bahis',
     items: [
-      ['Betting Guides', '/categories/betting-guides/'],
-      ['IDDAA & Turkey Betting', '/categories/iddaa-turkey-betting/'],
+      ['Bahis Rehberleri', '/categories/betting-guides/'],
+      ['IDDAA & Türkiye Bahis', '/categories/iddaa-turkey-betting/'],
     ],
   },
   {
-    label: 'Match Center',
+    label: 'Maç Merkezi',
     items: [
-      ['Match Previews', '/categories/match-previews/'],
-      ['Match Recaps', '/categories/match-recaps/'],
+      ['Maç Önizlemeleri', '/categories/match-previews/'],
+      ['Maç Özetleri', '/categories/match-recaps/'],
     ],
   },
 ];
@@ -177,13 +177,13 @@ const Nav = ({ showTicker = false }) => {
             </div>
           ))}
           <div className="navitem">
-            <Link href="/categories/match-previews/">Predictions</Link>
+            <Link href="/categories/match-previews/">Tahminler</Link>
           </div>
         </nav>
         <div className="cta">
           <div className="vs-search">
             {searchVisibility === SEARCH_HIDDEN && (
-              <button onClick={handleOnToggleSearch} disabled={!searchIsLoaded} aria-label="Toggle Search">
+              <button onClick={handleOnToggleSearch} disabled={!searchIsLoaded} aria-label="Aramayı Aç/Kapat">
                 <FaSearch />
               </button>
             )}
@@ -195,7 +195,7 @@ const Nav = ({ showTicker = false }) => {
                   value={query || ''}
                   onChange={handleOnSearch}
                   autoComplete="off"
-                  placeholder="Search..."
+                  placeholder="Ara..."
                   required
                 />
                 <div className="vs-search-results">
@@ -214,7 +214,7 @@ const Nav = ({ showTicker = false }) => {
                   )}
                   {results.length === 0 && (
                     <p>
-                      Sorry, not finding anything for <strong>{query}</strong>
+                      <strong>{query}</strong> için sonuç bulunamadı.
                     </p>
                   )}
                 </div>
@@ -228,7 +228,7 @@ const Nav = ({ showTicker = false }) => {
         </div>
         <button
           className="menu-toggle"
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-label={menuOpen ? 'Menüyü kapat' : 'Menüyü aç'}
           aria-expanded={menuOpen}
           aria-controls="vs-mobile-menu"
           onClick={() => setMenuOpen((open) => !open)}
@@ -238,7 +238,7 @@ const Nav = ({ showTicker = false }) => {
       </div>
 
       {menuOpen && (
-        <nav id="vs-mobile-menu" className="mobile-menu" aria-label="Mobile">
+        <nav id="vs-mobile-menu" className="mobile-menu" aria-label="Mobil">
           {NAV.map((n) => (
             <div className="mm-section" key={n.label}>
               <p className="mm-label">{n.label}</p>
@@ -250,13 +250,13 @@ const Nav = ({ showTicker = false }) => {
             </div>
           ))}
           <Link className="mm-predictions" href="/categories/match-previews/" onClick={closeMenu}>
-            Predictions
+            Tahminler
           </Link>
         </nav>
       )}
 
       {showTicker && (
-        <div className="ticker" aria-label="Live scores">
+        <div className="ticker" aria-label="Canlı skorlar">
           <div className="ticker-track">
             {[0, 1].map((dup) => (
               <span key={dup} style={{ display: 'inline-flex' }}>

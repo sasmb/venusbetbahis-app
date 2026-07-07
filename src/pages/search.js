@@ -8,7 +8,7 @@ import TemplateArchive from 'templates/archive';
 
 export default function Search() {
   const { query, results, search } = useSearch();
-  const title = 'Search';
+  const title = 'Arama sonuçları';
   const slug = 'search';
 
   useEffect(() => {
@@ -22,7 +22,7 @@ export default function Search() {
   const { metadata } = usePageMetadata({
     metadata: {
       title,
-      description: `Search results for ${query}`,
+      description: `${query} için arama sonuçları`,
     },
   });
 
