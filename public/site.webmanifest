@@ -1,6 +1,6 @@
 {
-  "name": "VenusSports",
-  "short_name": "VenusSports",
+  "name": "VenusBetBahis",
+  "short_name": "VenusBet",
   "description": "Turkish sports news, predictions and IDDAA betting tips.",
   "icons": [
     {
@@ -14,7 +14,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#023549",
-  "background_color": "#F4F1EA",
+  "theme_color": "#5b2a86",
+  "background_color": "#1e1233",
   "display": "standalone"
 }
