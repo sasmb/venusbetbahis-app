@@ -2,19 +2,20 @@ import StaticPage from 'components/StaticPage';
 
 export default function AboutUs() {
   return (
-    <StaticPage title="About Us" description="Who we are and what VenusBetBahis covers.">
+    <StaticPage title="Hakkımızda" description="Biz kimiz ve VenusBetBahis neleri kapsıyor.">
       <p>
-        VenusBetBahis is a sports and betting content publication serving readers in Turkey. We cover football, cricket,
-        tennis, and the major betting markets with clear, independent analysis.
+        VenusBetBahis, Türkiye&apos;deki okuyuculara hizmet veren bir spor ve bahis içerik yayınıdır. Süper Lig,
+        basketbol, voleybol, at yarışı, Formula 1 ve önemli bahis piyasalarını net ve bağımsız analizlerle ele alıyoruz.
       </p>
-      <h2>What we do</h2>
+      <h2>Ne yapıyoruz</h2>
       <p>
-        Our team produces match previews, betting guides, and sport news written for readers who want signal over noise.
+        Ekibimiz, gürültü yerine sinyal arayan okuyucular için maç önizlemeleri, bahis rehberleri ve spor haberleri
+        üretiyor.
       </p>
-      <h2>Editorial standards</h2>
+      <h2>Editoryal standartlar</h2>
       <p>
-        We follow a published editorial policy and a transparent review process. See our Editorial Policy and How We
-        Review pages for details.
+        Yayınlanmış bir yayın ilkeleri belgesi ve şeffaf bir inceleme sürecini takip ediyoruz. Ayrıntılar için Yayın
+        İlkeleri ve Nasıl İnceliyoruz sayfalarımıza bakın.
       </p>
     </StaticPage>
   );

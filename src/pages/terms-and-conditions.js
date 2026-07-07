@@ -2,10 +2,10 @@ import StaticPage from 'components/StaticPage';
 
 export default function TermsAndConditions() {
   return (
-    <StaticPage title="Terms and Conditions" description="The terms that govern use of VenusBetBahis.">
+    <StaticPage title="Kullanım Şartları" description="VenusBetBahis kullanımını düzenleyen şartlar.">
       <p>
-        By using VenusBetBahis you agree to these terms. Content is provided for information only and does not
-        constitute betting or financial advice.
+        VenusBetBahis&apos;i kullanarak bu şartları kabul etmiş olursunuz. İçerik yalnızca bilgilendirme amaçlıdır ve
+        bahis veya finansal tavsiye niteliği taşımaz.
       </p>
     </StaticPage>
   );

@@ -2,15 +2,18 @@ import StaticPage from 'components/StaticPage';
 
 export default function EditorialPolicy() {
   return (
-    <StaticPage title="Editorial Policy" description="How VenusBetBahis produces and reviews content.">
+    <StaticPage title="Yayın İlkeleri" description="VenusBetBahis içeriği nasıl üretiyor ve inceliyor.">
       <p>
-        Every article on VenusBetBahis is written to inform, not to mislead. We separate factual reporting from analysis
-        and opinion, and we disclose any commercial relationships that could affect our coverage.
+        VenusBetBahis&apos;teki her makale, yanıltmak için değil bilgilendirmek için yazılır. Olgusal haberciliği analiz
+        ve yorumdan ayırır, kapsamımızı etkileyebilecek her türlü ticari ilişkiyi açıkça belirtiriz.
       </p>
-      <h2>Accuracy</h2>
-      <p>We correct errors promptly and date every update so readers can see when content last changed.</p>
-      <h2>Independence</h2>
-      <p>Commercial partnerships never determine our editorial verdicts.</p>
+      <h2>Doğruluk</h2>
+      <p>
+        Hataları hızla düzeltir ve her güncellemeyi tarihlendiririz, böylece okuyucular içeriğin en son ne zaman
+        değiştiğini görebilir.
+      </p>
+      <h2>Bağımsızlık</h2>
+      <p>Ticari ortaklıklar editoryal değerlendirmelerimizi asla belirlemez.</p>
     </StaticPage>
   );
 }

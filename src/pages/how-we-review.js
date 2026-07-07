@@ -2,10 +2,13 @@ import StaticPage from 'components/StaticPage';
 
 export default function HowWeReview() {
   return (
-    <StaticPage title="How We Review" description="Our methodology for reviews and ratings.">
-      <p>Our reviews are based on hands-on testing and a consistent set of criteria applied to every subject.</p>
-      <h2>Our criteria</h2>
-      <p>We weigh usability, value, reliability, and safety, and we explain how each contributes to a final score.</p>
+    <StaticPage title="Nasıl İnceliyoruz" description="İnceleme ve derecelendirme yöntemimiz.">
+      <p>İncelemelerimiz uygulamalı testlere ve her konuya uygulanan tutarlı bir kriter setine dayanır.</p>
+      <h2>Kriterlerimiz</h2>
+      <p>
+        Kullanılabilirliği, değeri, güvenilirliği ve güvenliği değerlendiririz ve her birinin nihai puana nasıl katkıda
+        bulunduğunu açıklarız.
+      </p>
     </StaticPage>
   );
 }

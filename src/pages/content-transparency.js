@@ -2,10 +2,10 @@ import StaticPage from 'components/StaticPage';
 
 export default function ContentTransparency() {
   return (
-    <StaticPage title="Content Transparency" description="How our content is created and funded.">
+    <StaticPage title="İçerik Şeffaflığı" description="İçeriğimiz nasıl oluşturuluyor ve finanse ediliyor.">
       <p>
-        We label sponsored content clearly and disclose affiliate relationships. Editorial coverage is produced
-        independently of any commercial arrangement.
+        Sponsorlu içerikleri açıkça belirtir ve iştirak (affiliate) ilişkilerini beyan ederiz. Editoryal kapsamımız her
+        türlü ticari anlaşmadan bağımsız olarak üretilir.
       </p>
     </StaticPage>
   );
