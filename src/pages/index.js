@@ -483,17 +483,17 @@ export default function Home({ posts = [] }) {
       <style jsx global>{`
         .vs-home {
           --font: var(--font-inter), 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-          --red: #e81d19;
-          --red-dark: #cf1814;
-          --navy: #023549;
-          --navy-2: #0a4a63;
-          --red-tile: #db2925;
-          --bone: #f4f1ea;
+          --red: #5b2a86;
+          --red-dark: #4a2170;
+          --navy: #1e1233;
+          --navy-2: #3a2358;
+          --red-tile: #f5b819;
+          --bone: #f6f2ec;
           --white: #ffffff;
-          --ink-900: #0e1a22;
-          --ink-600: #54616a;
-          --ink-400: #8a949b;
-          --line: #e4e0d7;
+          --ink-900: #160c26;
+          --ink-600: #5e5470;
+          --ink-400: #9182a8;
+          --line: #e5def0;
           --live: #16a36a;
           --odds: #f2a33c;
           --loss: #c8341c;
@@ -836,7 +836,7 @@ export default function Home({ posts = [] }) {
           overflow: hidden;
           height: 100%;
           min-height: 360px;
-          background: linear-gradient(150deg, #012331, #0a4a63);
+          background: linear-gradient(150deg, #012331, #3a2358);
           position: relative;
           display: flex;
           align-items: center;

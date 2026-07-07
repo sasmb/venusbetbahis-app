@@ -137,11 +137,11 @@ const Footer = () => {
       <style jsx global>{`
         .vs-footer {
           --font: var(--font-inter), 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-          --red: #e81d19;
-          --navy: #023549;
+          --red: #5b2a86;
+          --navy: #1e1233;
           --maxw: 1200px;
           background: var(--navy);
-          color: #9fb2bc;
+          color: #a99cc0;
           padding: 52px 0 28px;
           font-size: 14px;
           font-family: var(--font);

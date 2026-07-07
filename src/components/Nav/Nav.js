@@ -293,15 +293,15 @@ const Nav = ({ showTicker = false }) => {
       <style jsx global>{`
         .vs-header {
           --font: var(--font-inter), 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-          --red: #e81d19;
-          --red-tile: #db2925;
-          --navy: #023549;
+          --red: #5b2a86;
+          --red-tile: #f5b819;
+          --navy: #1e1233;
           --white: #ffffff;
-          --bone: #f4f1ea;
-          --line: #e4e0d7;
-          --ink-400: #8a949b;
-          --ink-900: #0e1a22;
-          --live: #16a36a;
+          --bone: #f6f2ec;
+          --line: #e5def0;
+          --ink-400: #9182a8;
+          --ink-900: #160c26;
+          --live: #22a06b;
           --radius: 8px;
           --radius-card: 12px;
           --pill: 999px;
