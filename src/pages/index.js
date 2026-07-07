@@ -494,9 +494,9 @@ export default function Home({ posts = [] }) {
           --ink-600: #5e5470;
           --ink-400: #9182a8;
           --line: #e5def0;
-          --live: #16a36a;
-          --odds: #f2a33c;
-          --loss: #c8341c;
+          --live: #22a06b;
+          --odds: #f5b819;
+          --loss: #dc3b34;
           --radius: 8px;
           --radius-card: 12px;
           --pill: 999px;
