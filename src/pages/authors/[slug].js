@@ -56,27 +56,38 @@ export default function Author({ user, posts }) {
 }
 
 export async function getStaticProps({ params = {} } = {}) {
-  const { user } = await getUserByNameSlug(params?.slug);
+  try {
+    const { user } = await getUserByNameSlug(params?.slug);
 
-  if (!user) {
+    if (!user) {
+      return {
+        props: {},
+        notFound: true,
+      };
+    }
+
+    const { posts } = await getPostsByAuthorSlug({
+      slug: user?.slug,
+      queryIncludes: 'archive',
+    });
+
     return {
-      props: {},
-      notFound: true,
+      props: {
+        user,
+        posts,
+      },
+      revalidate: REVALIDATE_CONTENT,
+    };
+  } catch (e) {
+    console.warn('[getStaticProps] WordPress unreachable, rendering empty:', e.message);
+    return {
+      props: {
+        user: { name: '', slug: params?.slug || '' },
+        posts: [],
+      },
+      revalidate: REVALIDATE_CONTENT,
     };
   }
-
-  const { posts } = await getPostsByAuthorSlug({
-    slug: user?.slug,
-    queryIncludes: 'archive',
-  });
-
-  return {
-    props: {
-      user,
-      posts,
-    },
-    revalidate: REVALIDATE_CONTENT,
-  };
 }
 
 export async function getStaticPaths() {

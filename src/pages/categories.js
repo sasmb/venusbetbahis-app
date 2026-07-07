@@ -57,12 +57,22 @@ export default function Categories({ categories }) {
 }
 
 export async function getStaticProps() {
-  const { categories } = await getAllCategories();
+  try {
+    const { categories } = await getAllCategories();
 
-  return {
-    props: {
-      categories,
-    },
-    revalidate: REVALIDATE_EVERGREEN,
-  };
+    return {
+      props: {
+        categories,
+      },
+      revalidate: REVALIDATE_EVERGREEN,
+    };
+  } catch (e) {
+    console.warn('[getStaticProps] WordPress unreachable, rendering empty:', e.message);
+    return {
+      props: {
+        categories: [],
+      },
+      revalidate: REVALIDATE_EVERGREEN,
+    };
+  }
 }

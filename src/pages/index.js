@@ -1248,9 +1248,17 @@ export default function Home({ posts = [] }) {
 }
 
 export async function getStaticProps() {
-  const { posts } = await getPaginatedPosts({ queryIncludes: 'archive' });
-  return {
-    props: { posts: posts || [] },
-    revalidate: REVALIDATE_CONTENT,
-  };
+  try {
+    const { posts } = await getPaginatedPosts({ queryIncludes: 'archive' });
+    return {
+      props: { posts: posts || [] },
+      revalidate: REVALIDATE_CONTENT,
+    };
+  } catch (e) {
+    console.warn('[getStaticProps] WordPress unreachable, rendering empty:', e.message);
+    return {
+      props: { posts: [] },
+      revalidate: REVALIDATE_CONTENT,
+    };
+  }
 }

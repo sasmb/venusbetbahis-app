@@ -126,33 +126,44 @@ export async function getStaticProps({ params = {} } = {}) {
     pageUri = `${pageUri}${slugChild.join('/')}/`;
   }
 
-  const { page } = await getPageByUri(pageUri);
+  try {
+    const { page } = await getPageByUri(pageUri);
 
-  if (!page) {
+    if (!page) {
+      return {
+        props: {},
+        notFound: true,
+      };
+    }
+
+    // In order to show the proper breadcrumbs, we need to find the entire
+    // tree of pages. Rather than querying every segment, the query should
+    // be cached for all pages, so we can grab that and use it to create
+    // our trail
+
+    const { pages } = await getAllPages({
+      queryIncludes: 'index',
+    });
+
+    const breadcrumbs = getBreadcrumbsByUri(pageUri, pages);
+
     return {
-      props: {},
-      notFound: true,
+      props: {
+        page,
+        breadcrumbs,
+      },
+      revalidate: REVALIDATE_EVERGREEN,
+    };
+  } catch (e) {
+    console.warn('[getStaticProps] WordPress unreachable, rendering empty:', e.message);
+    return {
+      props: {
+        page: { title: '', slug: slugParent || '', content: '', children: [] },
+        breadcrumbs: [],
+      },
+      revalidate: REVALIDATE_EVERGREEN,
     };
   }
-
-  // In order to show the proper breadcrumbs, we need to find the entire
-  // tree of pages. Rather than querying every segment, the query should
-  // be cached for all pages, so we can grab that and use it to create
-  // our trail
-
-  const { pages } = await getAllPages({
-    queryIncludes: 'index',
-  });
-
-  const breadcrumbs = getBreadcrumbsByUri(pageUri, pages);
-
-  return {
-    props: {
-      page,
-      breadcrumbs,
-    },
-    revalidate: REVALIDATE_EVERGREEN,
-  };
 }
 
 // Top-level slugs that have their own dedicated page files in src/pages. A WP
@@ -178,34 +189,42 @@ const RESERVED_TOP_LEVEL_SLUGS = new Set([
 ]);
 
 export async function getStaticPaths() {
-  const { pages } = await getAllPages({
-    queryIncludes: 'index',
-  });
+  try {
+    const { pages } = await getAllPages({
+      queryIncludes: 'index',
+    });
 
-  // Take all the pages and create path params. The slugParent will always be
-  // the top level parent page, where the slugChild will be an array of the
-  // remaining segments to make up the path or URI
+    // Take all the pages and create path params. The slugParent will always be
+    // the top level parent page, where the slugChild will be an array of the
+    // remaining segments to make up the path or URI
 
-  // We also filter out the `/` homepage as it will conflict with index.js if
-  // as they have the same path, which will fail the build
+    // We also filter out the `/` homepage as it will conflict with index.js if
+    // as they have the same path, which will fail the build
 
-  const paths = pages
-    .filter(({ uri }) => typeof uri === 'string' && uri !== '/')
-    .map(({ uri }) => {
-      const segments = uri.split('/').filter((seg) => seg !== '');
+    const paths = pages
+      .filter(({ uri }) => typeof uri === 'string' && uri !== '/')
+      .map(({ uri }) => {
+        const segments = uri.split('/').filter((seg) => seg !== '');
 
-      return {
-        params: {
-          slugParent: segments.shift(),
-          slugChild: segments,
-        },
-      };
-    })
-    // Drop any WP page whose full path exactly matches a dedicated static route.
-    .filter(({ params }) => !(params.slugChild.length === 0 && RESERVED_TOP_LEVEL_SLUGS.has(params.slugParent)));
+        return {
+          params: {
+            slugParent: segments.shift(),
+            slugChild: segments,
+          },
+        };
+      })
+      // Drop any WP page whose full path exactly matches a dedicated static route.
+      .filter(({ params }) => !(params.slugChild.length === 0 && RESERVED_TOP_LEVEL_SLUGS.has(params.slugParent)));
 
-  return {
-    paths,
-    fallback: 'blocking',
-  };
+    return {
+      paths,
+      fallback: 'blocking',
+    };
+  } catch (e) {
+    console.warn('[getStaticPaths] WordPress unreachable, deferring paths:', e.message);
+    return {
+      paths: [],
+      fallback: 'blocking',
+    };
+  }
 }

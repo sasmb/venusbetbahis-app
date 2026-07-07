@@ -181,39 +181,51 @@ export default function Post({ post, socialImage, related }) {
 }
 
 export async function getStaticProps({ params = {} } = {}) {
-  const { post } = await getPostBySlug(params?.slug);
+  try {
+    const { post } = await getPostBySlug(params?.slug);
 
-  if (!post) {
+    if (!post) {
+      return {
+        props: {},
+        notFound: true,
+      };
+    }
+
+    const { categories, databaseId: postId } = post;
+
+    const props = {
+      post,
+      socialImage: `${process.env.OG_IMAGE_DIRECTORY}/${params?.slug}.png`,
+    };
+
+    const { category: relatedCategory, posts: relatedPosts } = (await getRelatedPosts(categories, postId)) || {};
+    const hasRelated = relatedCategory && Array.isArray(relatedPosts) && relatedPosts.length;
+
+    if (hasRelated) {
+      props.related = {
+        posts: relatedPosts,
+        title: {
+          name: relatedCategory.name || null,
+          link: categoryPathBySlug(relatedCategory.slug),
+        },
+      };
+    }
+
     return {
-      props: {},
-      notFound: true,
+      props,
+      revalidate: REVALIDATE_CONTENT,
     };
-  }
-
-  const { categories, databaseId: postId } = post;
-
-  const props = {
-    post,
-    socialImage: `${process.env.OG_IMAGE_DIRECTORY}/${params?.slug}.png`,
-  };
-
-  const { category: relatedCategory, posts: relatedPosts } = (await getRelatedPosts(categories, postId)) || {};
-  const hasRelated = relatedCategory && Array.isArray(relatedPosts) && relatedPosts.length;
-
-  if (hasRelated) {
-    props.related = {
-      posts: relatedPosts,
-      title: {
-        name: relatedCategory.name || null,
-        link: categoryPathBySlug(relatedCategory.slug),
+  } catch (e) {
+    console.warn('[getStaticProps] WordPress unreachable, rendering empty:', e.message);
+    const now = new Date().toISOString();
+    return {
+      props: {
+        post: { title: '', slug: params?.slug || '', content: '', categories: [], date: now, modified: now },
+        socialImage: `${process.env.OG_IMAGE_DIRECTORY}/${params?.slug}.png`,
       },
+      revalidate: REVALIDATE_CONTENT,
     };
   }
-
-  return {
-    props,
-    revalidate: REVALIDATE_CONTENT,
-  };
 }
 
 export async function getStaticPaths() {
@@ -223,21 +235,29 @@ export async function getStaticPaths() {
   // Tip: this can be customized to use data or analytitcs to determine the
   // most popular posts and render those instead
 
-  const { posts } = await getRecentPosts({
-    count: process.env.POSTS_PRERENDER_COUNT, // Update this value in next.config.js!
-    queryIncludes: 'index',
-  });
+  try {
+    const { posts } = await getRecentPosts({
+      count: process.env.POSTS_PRERENDER_COUNT, // Update this value in next.config.js!
+      queryIncludes: 'index',
+    });
 
-  const paths = posts
-    .filter(({ slug }) => typeof slug === 'string')
-    .map(({ slug }) => ({
-      params: {
-        slug,
-      },
-    }));
+    const paths = posts
+      .filter(({ slug }) => typeof slug === 'string')
+      .map(({ slug }) => ({
+        params: {
+          slug,
+        },
+      }));
 
-  return {
-    paths,
-    fallback: 'blocking',
-  };
+    return {
+      paths,
+      fallback: 'blocking',
+    };
+  } catch (e) {
+    console.warn('[getStaticPaths] WordPress unreachable, deferring paths:', e.message);
+    return {
+      paths: [],
+      fallback: 'blocking',
+    };
+  }
 }

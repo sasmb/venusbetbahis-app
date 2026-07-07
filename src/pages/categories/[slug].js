@@ -32,27 +32,38 @@ export default function Category({ category, posts }) {
 }
 
 export async function getStaticProps({ params = {} } = {}) {
-  const { category } = await getCategoryBySlug(params?.slug);
+  try {
+    const { category } = await getCategoryBySlug(params?.slug);
 
-  if (!category) {
+    if (!category) {
+      return {
+        props: {},
+        notFound: true,
+      };
+    }
+
+    const { posts } = await getPostsByCategoryId({
+      categoryId: category.databaseId,
+      queryIncludes: 'archive',
+    });
+
     return {
-      props: {},
-      notFound: true,
+      props: {
+        category,
+        posts,
+      },
+      revalidate: REVALIDATE_CONTENT,
+    };
+  } catch (e) {
+    console.warn('[getStaticProps] WordPress unreachable, rendering empty:', e.message);
+    return {
+      props: {
+        category: { name: '', slug: params?.slug || '' },
+        posts: [],
+      },
+      revalidate: REVALIDATE_CONTENT,
     };
   }
-
-  const { posts } = await getPostsByCategoryId({
-    categoryId: category.databaseId,
-    queryIncludes: 'archive',
-  });
-
-  return {
-    props: {
-      category,
-      posts,
-    },
-    revalidate: REVALIDATE_CONTENT,
-  };
 }
 
 export async function getStaticPaths() {

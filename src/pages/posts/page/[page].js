@@ -19,28 +19,43 @@ export default function Posts({ posts, pagination }) {
 }
 
 export async function getStaticProps({ params = {} } = {}) {
-  const { posts, pagination } = await getPaginatedPosts({
-    currentPage: params?.page,
-    queryIncludes: 'archive',
-  });
+  try {
+    const { posts, pagination } = await getPaginatedPosts({
+      currentPage: params?.page,
+      queryIncludes: 'archive',
+    });
 
-  if (!pagination.currentPage) {
+    if (!pagination.currentPage) {
+      return {
+        props: {},
+        notFound: true,
+      };
+    }
+
     return {
-      props: {},
-      notFound: true,
+      props: {
+        posts,
+        pagination: {
+          ...pagination,
+          basePath: '/posts',
+        },
+      },
+      revalidate: REVALIDATE_CONTENT,
+    };
+  } catch (e) {
+    console.warn('[getStaticProps] WordPress unreachable, rendering empty:', e.message);
+    return {
+      props: {
+        posts: [],
+        pagination: {
+          currentPage: Number(params?.page) || 1,
+          pagesCount: 0,
+          basePath: '/posts',
+        },
+      },
+      revalidate: REVALIDATE_CONTENT,
     };
   }
-
-  return {
-    props: {
-      posts,
-      pagination: {
-        ...pagination,
-        basePath: '/posts',
-      },
-    },
-    revalidate: REVALIDATE_CONTENT,
-  };
 }
 
 export async function getStaticPaths() {
