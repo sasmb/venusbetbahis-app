@@ -13,7 +13,12 @@
     "lint": "eslint .",
     "lint:no-path": "eslint",
     "start": "next start -p ${PORT:=3000}",
-    "prepare": "husky install"
+    "prepare": "husky install",
+    "pipeline:status": "node --env-file=.env.local ../../shared-pipeline/run.mjs --site venusbetbahis status",
+    "pipeline:next": "node --env-file=.env.local ../../shared-pipeline/run.mjs --site venusbetbahis next",
+    "pipeline:interlink": "node --env-file=.env.local ../../shared-pipeline/run.mjs --site venusbetbahis interlink",
+    "pipeline:freshness": "node --env-file=.env.local ../../shared-pipeline/run.mjs --site venusbetbahis freshness",
+    "pipeline:autopilot": "node --env-file=.env.local ../../shared-pipeline/autopilot.mjs --site venusbetbahis plan"
   },
   "lint-staged": {
     "**/*.js": "pnpm format:no-path",

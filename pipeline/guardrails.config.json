@@ -13,6 +13,18 @@
     "venusbet", "casinoroyal", "casino royal", "meritbet", "pashabet", "grandpashabet",
     "grand pashabet"
   ],
+  "_excluded_brands_note": "\"venusbet\" here is a substring of this site's OWN name, \"venusbetbahis\" — still unresolved (see pipeline/site.config.json._todo). Confirm whether it's a real distinct competitor before relying on the naming-allowed hub below; right now this site's own brand name would trip this list on hubs OTHER than the one below.",
+
+  "_excluded_brands_naming_comment": "Policy decision (2026-07): factual, no-link coverage of these operators (what they are, history, why they're unlicensed) is permitted ONLY on the hub(s) listed below — consumer-safety warning content, not promotion. A hyperlink or bare URL to any of them is rejected on EVERY hub with no exception (checkExcludedBrandLinks) — 'no link, ever' is the one absolute here. Where a link would normally go, use a fixed notice instead, e.g.: 'We can't link to this site — it's not licensed to operate in Turkey. See our FAQ for how to check if an operator is licensed.' Never add access/circumvention guidance (VPN, accessing from another country, etc.) — that's a hard no regardless of hub, and is already blocked by excluded_intent_patterns.",
+  "excluded_brands_naming_allowed_hubs": ["C"],
+
+  "_promotional_guard_comment": "Even on an allowed hub, naming an excluded brand alongside any of these phrases is rejected — the naming has to read as a warning, not a steer.",
+  "promotional_guard_phrases": [
+    "bonus", "hoşgeldin bonusu", "hosgeldin bonusu", "bedava bahis", "deneme bonusu",
+    "üye ol", "uye ol", "kayıt ol", "kayit ol", "hemen katıl", "hemen katil", "şimdi katıl", "simdi katil",
+    "tavsiye ederiz", "en iyi seçim", "en iyi secim", "oran artırımı", "oran artirimi",
+    "sign up", "join now", "claim your bonus", "we recommend", "best choice", "register now"
+  ],
 
   "excluded_brief_files": [
     "2026-06-30-venusbet-review.md",

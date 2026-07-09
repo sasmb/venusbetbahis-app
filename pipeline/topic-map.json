@@ -1,6 +1,6 @@
 {
-  "site": "venussports",
-  "_comment": "Machine-readable build queue derived from venussports-pipeline-spec.md. The orchestrator (pipeline/run.mjs) walks 'queue' in order. Guardrails live in guardrails.config.json and are enforced by pipeline/lib/guardrails.mjs at the QA gate.",
+  "site": "venusbetbahis",
+  "_comment": "Machine-readable build queue. The shared engine (../../shared-pipeline/run.mjs --site venusbetbahis) walks 'queue' in order. Guardrails live in guardrails.config.json. WARNING: this queue was copy-pasted from venussports's topic-map.json and still carries venussports's Süper-Lig/IDDAA keyword set verbatim — do your own Semrush (database=tr) keyword research for venusbetbahis before treating this as a real queue. See pipeline/site.config.json._todo.",
   "author_resolution": {
     "source": "wordpress",
     "resolver": "pipeline/lib/author-rotation.mjs:getAuthorId",

@@ -1,0 +1,21 @@
+{
+  "_comment": "Site identity for the shared pipeline engine (../../../shared-pipeline). Everything else (queue, guardrails, pacing) stays in this folder's own topic-map.json / guardrails.config.json / autopilot.config.json — this file is just 'who am I'.",
+  "site": "venusbetbahis",
+  "domain": "venusbetbahis.com.tr",
+  "wp_api_base": "https://venusbetbahis.com.tr/wp-json/wp/v2",
+  "_wp_api_base_note": "Assumed same pattern as venussports (WordPress on the same domain). Confirm/update once the venusbetbahis WP backend URL is finalized.",
+  "tz_offset_hours": 3,
+  "expiring_content": {
+    "preview_stale_after_hours": 6,
+    "recap_archive_after_days": 45
+  },
+  "author_fallback": {
+    "sports": { "byline": "Staff Writer, Sports Desk", "factchecker": "Editorial Desk" },
+    "betting": { "byline": "Staff Writer, Betting Desk", "factchecker": "Editorial Desk" }
+  },
+  "_todo": [
+    "topic-map.json in this folder is still a byte-for-byte copy of venussports's queue (site:\"venussports\", same keywords). It needs its own Turkish keyword research (Semrush database=tr on venusbetbahis-relevant seed terms) before autopilot/run commands are meaningful here.",
+    "docs/author-ids.json does not exist yet for this site — create the WP author personas first (foundation_first will block publishing until then).",
+    "guardrails.config.json's excluded_brands list includes \"venusbet\", which is a SUBSTRING of this site's own name \"venusbetbahis\". Because the QA gate does substring matching, any draft that mentions the site's own brand name will normalize to a string containing \"venusbet\" and get REJECTED as an excluded-brand hit. Confirm whether \"venusbet\" is actually a distinct offshore competitor brand (keep it) or was copy-pasted from venussports's list by mistake (remove it) before running qa/publish for real."
+  ]
+}
