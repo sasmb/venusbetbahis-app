@@ -2,8 +2,15 @@
   "_comment": "Site identity for the shared pipeline engine (../../../shared-pipeline). Everything else (queue, guardrails, pacing) stays in this folder's own topic-map.json / guardrails.config.json / autopilot.config.json — this file is just 'who am I'.",
   "site": "venusbetbahis",
   "domain": "venusbetbahis.com.tr",
-  "wp_api_base": "https://venusbetbahis.com.tr/wp-json/wp/v2",
-  "_wp_api_base_note": "Assumed same pattern as venussports (WordPress on the same domain). Confirm/update once the venusbetbahis WP backend URL is finalized.",
+  "brand": {
+    "_comment": "From ../venusbetbahis-brand/venusbet-design-system.md — Royal Purple primary, Gold is logo-tile ONLY (never a background wash), Ink Plum dark, Cream background. The dashboard uses primary/accent to brand this site's views.",
+    "name": "VenusBetBahis",
+    "primary": "#5B2A86",
+    "accent": "#F5B819",
+    "doc": "../venusbetbahis-brand/venusbet-design-system.md"
+  },
+  "wp_api_base": "https://blog.venusbetbahis.com/wp-json/wp/v2",
+  "_wp_api_base_note": "WordPress backend for venusbetbahis is at blog.venusbetbahis.com (matches WORDPRESS_GRAPHQL_ENDPOINT in .env.local). Public site is venusbetbahis.com.tr; the CMS is the separate blog. subdomain.",
   "tz_offset_hours": 3,
   "expiring_content": {
     "preview_stale_after_hours": 6,

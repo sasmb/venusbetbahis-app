@@ -1,24 +1,18 @@
-$color-gray-50: #eef0f3;
-$color-gray-100: #cfd7de;
-$color-gray-200: #b1bdca;
-$color-gray-300: #93a3b5;
-$color-gray-400: #7589a0;
-$color-gray-500: #5c7086;
-$color-gray-600: #475768;
-$color-gray-700: #333e4a;
-$color-gray-800: #1e242b;
-$color-gray-900: #090b0d;
-
-$color-blue-50: #f3f8ff;
-$color-blue-100: #c0ddff;
-$color-blue-200: #8dc1ff;
-$color-blue-300: #5aa6ff;
-$color-blue-400: #278bff;
-$color-blue-500: #5b2a86;
-$color-blue-600: #0059c0;
-$color-blue-700: #00418d;
-$color-blue-800: #002a5a;
-$color-blue-900: #001227;
+// VenusBetBahis plum neutral ramp. The gray scale keeps its variable NAMES
+// (referenced across component .module.scss files) but the values are now the
+// brand's ink-plum-tinted neutrals — light cream at the top, ink plum at the
+// bottom — so nothing resolves to the old cool blue-gray. Monotonic, light → dark.
+$color-gray-50: #f6f2ec; // --cream (page background)
+$color-gray-100: #e5def0; // --line (hairlines / borders)
+$color-gray-200: #d8cfe6; // one step darker than --line
+$color-gray-300: #a99cc0; // --ink-300 (light muted)
+$color-gray-400: #9d8fb4; // between ink-300 and ink-400
+$color-gray-500: #9182a8; // --ink-400 (muted body text)
+$color-gray-600: #5e5470; // --ink-600 (secondary text)
+$color-gray-700: #3e3352; // between ink-600 and ink
+$color-gray-800: #1e1233; // --ink (dark surfaces / headings)
+$color-gray-900: #160c26; // --ink-900 (darkest)
 
 // Brand primary: VenusBetBahis royal purple (design system §2). Was the prior brand's red.
+// The former $color-blue-* scale was off-brand and unreferenced, so it has been removed.
 $color-primary: #5b2a86;

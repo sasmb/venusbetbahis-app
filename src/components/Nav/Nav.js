@@ -293,11 +293,11 @@ const Nav = ({ showTicker = false }) => {
       <style jsx global>{`
         .vs-header {
           --font: var(--font-inter), 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-          --red: #5b2a86;
-          --red-tile: #f5b819;
-          --navy: #1e1233;
+          --purple: #5b2a86;
+          --gold-tile: #f5b819;
+          --ink: #1e1233;
           --white: #ffffff;
-          --bone: #f6f2ec;
+          --cream: #f6f2ec;
           --line: #e5def0;
           --ink-400: #9182a8;
           --ink-900: #160c26;
@@ -306,11 +306,11 @@ const Nav = ({ showTicker = false }) => {
           --radius-card: 12px;
           --pill: 999px;
           --maxw: 1200px;
-          background: var(--navy);
+          background: var(--ink);
           position: sticky;
           top: 0;
           z-index: 50;
-          border-bottom: 3px solid var(--red);
+          border-bottom: 3px solid var(--purple);
           font-family: var(--font);
         }
         .vs-header * {
@@ -375,7 +375,7 @@ const Nav = ({ showTicker = false }) => {
         }
         .vs-header .navitem:hover > a,
         .vs-header .navitem > a.on {
-          background: var(--red);
+          background: var(--purple);
           color: #fff;
         }
         .vs-header .navitem:hover > a .caret {
@@ -387,7 +387,7 @@ const Nav = ({ showTicker = false }) => {
           left: 0;
           background: var(--white);
           border-radius: var(--radius-card);
-          box-shadow: 0 12px 32px rgba(2, 53, 73, 0.18);
+          box-shadow: 0 12px 32px rgba(30, 18, 51, 0.18);
           min-width: 230px;
           padding: 8px;
           opacity: 0;
@@ -413,13 +413,13 @@ const Nav = ({ showTicker = false }) => {
           display: block;
           padding: 11px 16px;
           border-radius: 8px;
-          color: var(--navy);
+          color: var(--ink);
           font-weight: 500;
           font-size: 15px;
           transition: background 0.12s;
         }
         .vs-header .dropdown a:hover {
-          background: var(--bone);
+          background: var(--cream);
         }
         .vs-header .cta {
           display: flex;
@@ -446,7 +446,7 @@ const Nav = ({ showTicker = false }) => {
           transition: background 0.15s;
         }
         .vs-header .vs-search button:hover:not(:disabled) {
-          background: var(--red);
+          background: var(--purple);
         }
         .vs-header .vs-search button:disabled {
           opacity: 0.5;
@@ -477,7 +477,7 @@ const Nav = ({ showTicker = false }) => {
           min-width: 280px;
           background: var(--white);
           border-radius: var(--radius-card);
-          box-shadow: 0 12px 32px rgba(2, 53, 73, 0.18);
+          box-shadow: 0 12px 32px rgba(30, 18, 51, 0.18);
           padding: 8px;
           z-index: 60;
         }
@@ -490,12 +490,12 @@ const Nav = ({ showTicker = false }) => {
           display: block;
           padding: 10px 14px;
           border-radius: 8px;
-          color: var(--navy);
+          color: var(--ink);
           font-weight: 500;
           font-size: 14px;
         }
         .vs-header .vs-search-results li a:hover {
-          background: var(--bone);
+          background: var(--cream);
         }
         .vs-header .vs-search-results p {
           padding: 10px 14px;
@@ -532,7 +532,7 @@ const Nav = ({ showTicker = false }) => {
           display: none;
         }
         .vs-header .ticker {
-          background: #012331;
+          background: var(--ink);
           border-top: 0.5px solid rgba(255, 255, 255, 0.08);
           overflow: hidden;
           white-space: nowrap;
@@ -561,7 +561,7 @@ const Nav = ({ showTicker = false }) => {
         .vs-header .tk .lg {
           font-size: 10px;
           letter-spacing: 0.04em;
-          color: #7e94a0;
+          color: var(--ink-300);
           text-transform: uppercase;
         }
         .vs-header .tk .sc {
@@ -589,7 +589,7 @@ const Nav = ({ showTicker = false }) => {
           }
           .vs-header .mobile-menu {
             display: block;
-            background: #012331;
+            background: var(--ink);
             border-top: 0.5px solid rgba(255, 255, 255, 0.08);
             padding: 8px 20px 18px;
             max-height: calc(100vh - 64px);
@@ -605,7 +605,7 @@ const Nav = ({ showTicker = false }) => {
             font-weight: 700;
             letter-spacing: 0.06em;
             text-transform: uppercase;
-            color: #8aa3b0;
+            color: var(--ink-300);
           }
           .vs-header .mobile-menu a {
             display: block;
@@ -617,7 +617,7 @@ const Nav = ({ showTicker = false }) => {
           }
           .vs-header .mobile-menu a:active,
           .vs-header .mobile-menu a:hover {
-            background: var(--red);
+            background: var(--purple);
           }
           .vs-header .mm-predictions {
             margin-top: 10px;

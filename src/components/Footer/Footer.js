@@ -137,11 +137,11 @@ const Footer = () => {
       <style jsx global>{`
         .vs-footer {
           --font: var(--font-inter), 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-          --red: #5b2a86;
-          --navy: #1e1233;
+          --purple: #5b2a86;
+          --ink: #1e1233;
           --maxw: 1200px;
-          background: var(--navy);
-          color: #a99cc0;
+          background: var(--ink);
+          color: var(--ink-300);
           padding: 52px 0 28px;
           font-size: 14px;
           font-family: var(--font);
@@ -171,7 +171,7 @@ const Footer = () => {
           text-transform: uppercase;
           margin-bottom: 8px;
           padding-bottom: 10px;
-          border-bottom: 2px solid var(--red);
+          border-bottom: 2px solid var(--purple);
           display: inline-block;
         }
         .vs-footer ul {
@@ -183,7 +183,7 @@ const Footer = () => {
           margin-bottom: 11px;
         }
         .vs-footer a {
-          color: #c2d0d8;
+          color: var(--ink-300);
           transition: color 0.15s;
         }
         .vs-footer a:hover {
@@ -228,7 +228,7 @@ const Footer = () => {
           transition: background 0.15s;
         }
         .vs-footer .social-row a:hover {
-          background: var(--red);
+          background: var(--purple);
         }
         .vs-footer img.foot-logo {
           height: 26px;
@@ -275,7 +275,7 @@ const Footer = () => {
         }
         .vs-footer .resp-bar p {
           font-size: 14px;
-          color: #a9bac3;
+          color: var(--ink-300);
           line-height: 1.6;
           margin: 0;
         }
@@ -290,19 +290,19 @@ const Footer = () => {
         }
         .vs-footer .resp-badges span {
           font-size: 12px;
-          color: #a9bac3;
+          color: var(--ink-300);
           border: 0.5px solid rgba(255, 255, 255, 0.22);
           padding: 6px 12px;
           border-radius: 6px;
         }
         .vs-footer .copy {
           font-size: 13px;
-          color: #7e94a0;
+          color: var(--ink-300);
           line-height: 1.7;
           margin: 0;
         }
         .vs-footer .copy b {
-          color: #a9bac3;
+          color: var(--ink-300);
         }
         .vs-footer .featured-on {
           padding: 28px 0 0;
@@ -313,7 +313,7 @@ const Footer = () => {
           font-size: 13px;
           letter-spacing: 0.06em;
           text-transform: uppercase;
-          color: #7e94a0;
+          color: var(--ink-300);
           margin-bottom: 16px;
         }
         .vs-footer .press-row {
@@ -326,7 +326,7 @@ const Footer = () => {
         .vs-footer .press-row span {
           font-weight: 800;
           font-size: 18px;
-          color: #c2d0d8;
+          color: var(--ink-300);
           font-style: italic;
           letter-spacing: -0.01em;
         }

@@ -1,0 +1,17 @@
+{
+  "_comment": "VenusBetBahis author pool for the shared pipeline. author-rotation.mjs -> getAuthorId resolves a page to a concrete author at publish time.",
+
+  "_authors_comment": "AUTHOR POOL. Each entry is one real WordPress account that can post AS ITSELF. `credEnv` names the .env.local prefix holding that account's login + app password (WP_AUTHOR_<credEnv>_USER / WP_AUTHOR_<credEnv>_APP_PASSWORD); when set and loaded, `publish` authenticates as that account so the post is genuinely created by them (not admin-attributed). `roles` limits eligibility ([] = any hub). `id` is the WP user id (fallback attribution if credentials aren't loaded). To ADD an author: add their WP_AUTHOR_* pair to .env.local + one entry here.",
+  "_unverified": "WP ids not yet confirmed (id:null) — set once the venusbetbahis WP backend exists (M3) and /users/me is checked per author. Credentials are used regardless of id.",
+  "authors": [
+    { "key": "atahanaltinordu", "id": null, "byline": "Atahan Altınordu", "credEnv": "ATAHANALTINORDU", "roles": [] },
+    { "key": "burakozdemir",    "id": null, "byline": "Burak Özdemir",    "credEnv": "BURAKOZDEMIR",    "roles": [] },
+    { "key": "ecesekin",        "id": null, "byline": "Ece Sekin",        "credEnv": "ECESEKIN",        "roles": [] },
+    { "key": "emirhanerdogan",  "id": null, "byline": "Emirhan Erdoğan",  "credEnv": "EMIRHANERDOGAN",  "roles": [] },
+    { "key": "gokhanabdik",     "id": null, "byline": "Gökhan Abdik",     "credEnv": "GOKHANABDIK",     "roles": [] },
+    { "key": "mehmetdemirkol",  "id": null, "byline": "Mehmet Demirkol",  "credEnv": "MEHMETDEMIRKOL",  "roles": [] }
+  ],
+
+  "_selection_comment": "mode 'random' = pick a random eligible author per publish, seeded by page id (stable within a run). Set PIPELINE_AUTHOR=<key> to force one author for a run.",
+  "selection": { "mode": "random" }
+}

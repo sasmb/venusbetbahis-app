@@ -1,7 +1,8 @@
 :root {
-  // Brand — VenusBetBahis (Royal Purple + Gold). Legacy --red/--navy/--bone/--red-tile
-  // names are kept as aliases so existing components keep resolving; new semantic
-  // names (--purple/--ink/--cream/--gold) are the canonical ones going forward.
+  // Brand — VenusBetBahis (Royal Purple + Gold). These semantic names
+  // (--purple/--ink/--cream/--gold) are the canonical tokens; the old
+  // --red/--navy/--bone/--red-tile aliases have been retired now that every
+  // reference points at the canonical names.
   --purple: #5b2a86;
   --purple-dark: #4a2170;
   --gold: #f5b819;
@@ -9,17 +10,12 @@
   --ink: #1e1233;
   --cream: #f6f2ec;
 
-  // Aliases (legacy names → VBB values)
-  --red: #5b2a86; /* was the legacy brand red, now purple, the primary accent */
-  --navy: #1e1233; /* was the legacy brand navy, now ink plum, the dark surface */
-  --red-tile: #f5b819; /* was the legacy red tile, now the gold logo tile */
-  --bone: #f6f2ec; /* was the legacy bone, now cream */
-
   // Neutrals
   --white: #ffffff;
   --ink-900: #160c26;
   --ink-600: #5e5470;
   --ink-400: #9182a8;
+  --ink-300: #a99cc0; // muted text on dark (ink) surfaces
   --line: #e5def0;
 
   // Functional (status only)

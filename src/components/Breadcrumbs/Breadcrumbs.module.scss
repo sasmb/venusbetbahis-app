@@ -27,12 +27,12 @@
   }
 
   a {
-    color: var(--navy);
+    color: var(--ink);
     font-weight: 700;
     text-decoration: none;
 
     &:hover {
-      color: var(--red);
+      color: var(--purple);
     }
   }
 }

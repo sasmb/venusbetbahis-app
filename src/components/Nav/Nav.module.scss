@@ -1,11 +1,11 @@
 @import "styles/settings/__settings";
 
 .nav {
-  background: var(--navy);
+  background: var(--ink);
   position: sticky;
   top: 0;
   z-index: 50;
-  border-bottom: 3px solid var(--red);
+  border-bottom: 3px solid var(--purple);
 }
 
 .navSection {
@@ -55,7 +55,7 @@
     }
 
     &:hover > a {
-      background: var(--red);
+      background: var(--purple);
       color: #fff;
     }
   }
@@ -67,7 +67,7 @@
   left: 0;
   background: var(--white);
   border-radius: var(--radius-card);
-  box-shadow: 0 12px 32px rgba(2, 53, 73, 0.18);
+  box-shadow: 0 12px 32px rgba(30, 18, 51, 0.18);
   min-width: 230px;
   padding: var(--space-2);
   opacity: 0;
@@ -91,13 +91,13 @@
     display: block;
     padding: 11px 16px;
     border-radius: var(--radius);
-    color: var(--navy);
+    color: var(--ink);
     font-weight: 500;
     font-size: 15px;
     text-decoration: none;
 
     &:hover {
-      background: var(--bone);
+      background: var(--cream);
     }
   }
 }
@@ -131,5 +131,5 @@
 .navSearchResults {
   background: var(--white);
   border-radius: var(--radius-card);
-  box-shadow: 0 12px 32px rgba(2, 53, 73, 0.18);
+  box-shadow: 0 12px 32px rgba(30, 18, 51, 0.18);
 }

@@ -285,7 +285,7 @@ export default function Home({ posts = [] }) {
                 </div>
                 <div className="mc-teams">
                   <span className="tm">FRANSA</span>
-                  <span className="score" style={{ fontSize: 14, color: '#8AA3B0' }}>
+                  <span className="score" style={{ fontSize: 14, color: 'var(--ink-300)' }}>
                     VS
                   </span>
                   <span className="tm">İSVEÇ</span>
@@ -299,7 +299,7 @@ export default function Home({ posts = [] }) {
               <div className="mc">
                 <div className="mc-top">
                   <span className="league">Dünya Kupası · Grup Aşaması</span>
-                  <span className="status" style={{ color: '#8AA3B0' }}>
+                  <span className="status" style={{ color: 'var(--ink-300)' }}>
                     Maç sonu
                   </span>
                 </div>
@@ -406,7 +406,7 @@ export default function Home({ posts = [] }) {
                   </div>
                   <p>{copy}</p>
                   <div className="odds-row">
-                    <span className="m" style={{ fontSize: 13, fontWeight: 700, color: 'var(--navy)' }}>
+                    <span className="m" style={{ fontSize: 13, fontWeight: 700, color: 'var(--ink)' }}>
                       {label}
                     </span>
                   </div>
@@ -483,12 +483,12 @@ export default function Home({ posts = [] }) {
       <style jsx global>{`
         .vs-home {
           --font: var(--font-inter), 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-          --red: #5b2a86;
-          --red-dark: #4a2170;
-          --navy: #1e1233;
-          --navy-2: #3a2358;
-          --red-tile: #f5b819;
-          --bone: #f6f2ec;
+          --purple: #5b2a86;
+          --purple-dark: #4a2170;
+          --ink: #1e1233;
+          --ink-2: #3a2358;
+          --gold-tile: #f5b819;
+          --cream: #f6f2ec;
           --white: #ffffff;
           --ink-900: #160c26;
           --ink-600: #5e5470;
@@ -502,7 +502,7 @@ export default function Home({ posts = [] }) {
           --pill: 999px;
           --maxw: 1200px;
           font-family: var(--font);
-          background: var(--bone);
+          background: var(--cream);
           color: var(--ink-900);
           line-height: 1.6;
           -webkit-font-smoothing: antialiased;
@@ -560,14 +560,14 @@ export default function Home({ posts = [] }) {
           transform: scale(0.98);
         }
         .vs-home .btn-primary {
-          background: var(--red);
+          background: var(--purple);
           color: #fff;
         }
         .vs-home .btn-primary:hover {
-          background: var(--red-dark);
+          background: var(--purple-dark);
         }
         .vs-home .crumbs-wrap {
-          background: var(--bone);
+          background: var(--cream);
           padding: 14px 0;
         }
         .vs-home .crumbs {
@@ -582,11 +582,11 @@ export default function Home({ posts = [] }) {
           font-size: 15px;
         }
         .vs-home .crumbs a {
-          color: var(--navy);
+          color: var(--ink);
           font-weight: 700;
         }
         .vs-home .crumbs a:hover {
-          color: var(--red);
+          color: var(--purple);
         }
         .vs-home .crumbs .sep {
           color: var(--ink-400);
@@ -597,7 +597,7 @@ export default function Home({ posts = [] }) {
           font-weight: 400;
         }
         .vs-home .hero {
-          background: linear-gradient(160deg, var(--navy), var(--navy-2));
+          background: linear-gradient(160deg, var(--ink), var(--ink-2));
           color: #fff;
           padding: 56px 0 48px;
           position: relative;
@@ -630,11 +630,11 @@ export default function Home({ posts = [] }) {
           margin-bottom: 16px;
         }
         .vs-home .hero h1 .em {
-          color: var(--red);
+          color: var(--purple);
         }
         .vs-home .hero p.lead {
           font-size: 18px;
-          color: #c9d6dd;
+          color: var(--ink-300);
           max-width: 560px;
           margin-bottom: 28px;
         }
@@ -667,16 +667,16 @@ export default function Home({ posts = [] }) {
           letter-spacing: -0.01em;
         }
         .vs-home .stat .n .red {
-          color: var(--red);
+          color: var(--purple);
         }
         .vs-home .stat .t {
           font-size: 13px;
-          color: #9fb2bc;
+          color: var(--ink-300);
           margin-top: 2px;
           max-width: 160px;
         }
         .vs-home .sportbar {
-          background: var(--bone);
+          background: var(--cream);
           padding: 20px 0;
           border-bottom: 0.5px solid var(--line);
         }
@@ -692,18 +692,18 @@ export default function Home({ posts = [] }) {
           border-radius: var(--pill);
           background: var(--white);
           border: 0.5px solid var(--line);
-          color: var(--navy);
+          color: var(--ink);
           cursor: pointer;
           transition: all 0.15s;
           font-family: var(--font);
         }
         .vs-home .chip:hover {
-          border-color: var(--navy);
+          border-color: var(--ink);
         }
         .vs-home .chip.on {
-          background: var(--navy);
+          background: var(--ink);
           color: #fff;
-          border-color: var(--navy);
+          border-color: var(--ink);
         }
         .vs-home section.block {
           padding: 44px 0;
@@ -713,14 +713,14 @@ export default function Home({ posts = [] }) {
           align-items: baseline;
           justify-content: space-between;
           margin-bottom: 22px;
-          border-bottom: 2px solid var(--red);
+          border-bottom: 2px solid var(--purple);
           padding-bottom: 10px;
         }
         .vs-home .sec-head h2 {
-          color: var(--navy);
+          color: var(--ink);
         }
         .vs-home .sec-head a {
-          color: var(--red);
+          color: var(--purple);
           font-weight: 500;
           font-size: 14px;
         }
@@ -734,8 +734,8 @@ export default function Home({ posts = [] }) {
           display: inline-block;
         }
         .vs-home .tag-sport {
-          background: var(--bone);
-          color: var(--navy);
+          background: var(--cream);
+          color: var(--ink);
         }
         .vs-home .cat {
           display: inline-flex;
@@ -743,7 +743,7 @@ export default function Home({ posts = [] }) {
           gap: 8px;
         }
         .vs-home .cat .star {
-          color: var(--red);
+          color: var(--purple);
           font-size: 18px;
           line-height: 1;
         }
@@ -755,8 +755,8 @@ export default function Home({ posts = [] }) {
           color: var(--ink-900);
         }
         .vs-home .pill-featured {
-          background: rgba(232, 29, 25, 0.12);
-          color: var(--red);
+          background: rgba(91, 42, 134, 0.12);
+          color: var(--purple);
           font-weight: 700;
           font-size: 12px;
           letter-spacing: 0.06em;
@@ -768,7 +768,7 @@ export default function Home({ posts = [] }) {
           display: inline-flex;
           align-items: center;
           gap: 12px;
-          background: var(--bone);
+          background: var(--cream);
           border-radius: var(--pill);
           padding: 8px 16px;
           flex-wrap: wrap;
@@ -776,10 +776,10 @@ export default function Home({ posts = [] }) {
         .vs-home .credit .name {
           font-weight: 700;
           font-size: 15px;
-          color: var(--navy);
+          color: var(--ink);
         }
         .vs-home .credit .role {
-          background: var(--navy);
+          background: var(--ink);
           color: #fff;
           font-weight: 500;
           font-size: 12px;
@@ -814,12 +814,12 @@ export default function Home({ posts = [] }) {
         }
         .vs-home .readlist a {
           font-weight: 700;
-          color: var(--red);
+          color: var(--purple);
           text-decoration: underline;
           text-underline-offset: 2px;
         }
         .vs-home .readlist a:hover {
-          color: var(--red-dark);
+          color: var(--purple-dark);
         }
         .vs-home .featured {
           display: grid;
@@ -836,7 +836,7 @@ export default function Home({ posts = [] }) {
           overflow: hidden;
           height: 100%;
           min-height: 360px;
-          background: linear-gradient(150deg, #012331, #3a2358);
+          background: linear-gradient(150deg, var(--ink), var(--ink-2));
           position: relative;
           display: flex;
           align-items: center;
@@ -863,7 +863,7 @@ export default function Home({ posts = [] }) {
           opacity: 0.85;
         }
         .vs-home .feat-img .wm .r {
-          color: var(--red);
+          color: var(--purple);
         }
         .vs-home .feat-content {
           padding: 6px 4px;
@@ -884,7 +884,7 @@ export default function Home({ posts = [] }) {
           margin-bottom: 18px;
         }
         .vs-home .feat-content h2.title a:hover {
-          color: var(--red);
+          color: var(--purple);
         }
         .vs-home .feat-excerpt {
           font-size: 17px;
@@ -924,7 +924,7 @@ export default function Home({ posts = [] }) {
           margin-bottom: 16px;
         }
         .vs-home .art h3 a:hover {
-          color: var(--red);
+          color: var(--purple);
         }
         .vs-home .art .credit {
           background: transparent;
@@ -951,11 +951,11 @@ export default function Home({ posts = [] }) {
         }
         .vs-home .card:hover {
           transform: translateY(-3px);
-          box-shadow: 0 8px 24px rgba(2, 53, 73, 0.1);
+          box-shadow: 0 8px 24px rgba(30, 18, 51, 0.1);
         }
         .vs-home .card-img {
           height: 120px;
-          background: var(--navy);
+          background: var(--ink);
           position: relative;
           display: flex;
           align-items: center;
@@ -968,7 +968,7 @@ export default function Home({ posts = [] }) {
           position: absolute;
           top: 10px;
           left: 10px;
-          color: var(--navy);
+          color: var(--ink);
         }
         .vs-home .card-body {
           padding: 14px;
@@ -977,7 +977,7 @@ export default function Home({ posts = [] }) {
           font-size: 15px;
           font-weight: 700;
           line-height: 1.3;
-          color: var(--navy);
+          color: var(--ink);
           margin-bottom: 10px;
           min-height: 58px;
         }
@@ -1007,12 +1007,12 @@ export default function Home({ posts = [] }) {
         .vs-home .tip .vs .teams {
           font-weight: 800;
           font-size: 17px;
-          color: var(--navy);
+          color: var(--ink);
         }
         .vs-home .tip .vs .vbadge {
           font-weight: 900;
           font-size: 12px;
-          color: var(--red);
+          color: var(--purple);
         }
         .vs-home .tip p {
           font-size: 14px;
@@ -1028,7 +1028,7 @@ export default function Home({ posts = [] }) {
         .vs-home .tip .odds-row .o {
           font-weight: 500;
           font-size: 24px;
-          color: var(--red);
+          color: var(--purple);
         }
         .vs-home .tip .odds-row .m {
           font-size: 12px;
@@ -1046,7 +1046,7 @@ export default function Home({ posts = [] }) {
           gap: 16px;
         }
         .vs-home .mc {
-          background: var(--navy);
+          background: var(--ink);
           border-radius: var(--radius-card);
           padding: 18px;
           color: #fff;
@@ -1059,13 +1059,13 @@ export default function Home({ posts = [] }) {
         }
         .vs-home .mc-top .league {
           font-size: 11px;
-          color: #8aa3b0;
+          color: var(--ink-300);
           text-transform: uppercase;
           letter-spacing: 0.04em;
         }
         .vs-home .mc-top .status {
           font-size: 11px;
-          color: var(--red);
+          color: var(--purple);
           text-transform: uppercase;
           font-weight: 500;
         }
@@ -1099,11 +1099,11 @@ export default function Home({ posts = [] }) {
           text-align: center;
         }
         .vs-home .mc-odds .oc.pick {
-          background: var(--red);
+          background: var(--purple);
         }
         .vs-home .mc-odds .oc .l {
           font-size: 10px;
-          color: #8aa3b0;
+          color: var(--ink-300);
           font-weight: 500;
         }
         .vs-home .mc-odds .oc.pick .l {
@@ -1118,7 +1118,7 @@ export default function Home({ posts = [] }) {
           color: var(--odds);
         }
         .vs-home .news {
-          background: var(--navy);
+          background: var(--ink);
           color: #fff;
           border-radius: var(--radius-card);
           padding: 36px;
@@ -1136,7 +1136,7 @@ export default function Home({ posts = [] }) {
           margin-bottom: 6px;
         }
         .vs-home .news p {
-          color: #9fb2bc;
+          color: var(--ink-300);
           font-size: 15px;
           max-width: 420px;
         }
@@ -1179,12 +1179,12 @@ export default function Home({ posts = [] }) {
           width: 52px;
           height: 52px;
           border-radius: 50%;
-          background: var(--red);
+          background: var(--purple);
           color: #fff;
           border: 0;
           font-size: 22px;
           cursor: pointer;
-          box-shadow: 0 6px 18px rgba(232, 29, 25, 0.4);
+          box-shadow: 0 6px 18px rgba(91, 42, 134, 0.4);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -1198,7 +1198,7 @@ export default function Home({ posts = [] }) {
           visibility: visible;
         }
         .vs-home .scroll-top:hover {
-          background: var(--red-dark);
+          background: var(--purple-dark);
         }
         @media (max-width: 900px) {
           .vs-home .featured {

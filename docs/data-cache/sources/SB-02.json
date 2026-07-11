@@ -1,0 +1,5 @@
+{ "pageId": "SB-02", "gatheredAt": "2026-07-11T00:00:00.000Z", "sources": [
+  { "url": "https://www.iddaa.com/yardim/detay/sistem-kazanc-ve-bankolu-sistem-25143", "title": "Sistem kazanç ve bankolu sistem", "publisher": "iddaa.com (resmi)", "type": "reference", "note": "official payout math — the authority for the hesaplama formulas" },
+  { "url": "https://www.iddaa.com/yardim/detay/sistem-nedir-228", "title": "Sistem nedir", "publisher": "iddaa.com (resmi)", "type": "reference", "note": "official definition" },
+  { "url": "https://yardim.bilyoner.com/hc/tr/articles/13884391766545", "title": "İddaa Sistem Nedir, Sistemli Oyun Nasıl Oynanır", "publisher": "Bilyoner Yardım", "type": "reference", "note": "licensed operator worked examples to cross-check" }
+] }

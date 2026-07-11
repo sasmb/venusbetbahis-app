@@ -5,7 +5,7 @@
   gap: var(--space-2);
   margin: var(--space-4) 0;
   padding: var(--space-4);
-  background: var(--bone);
+  background: var(--cream);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
 }
@@ -15,7 +15,7 @@
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-3) var(--space-4);
-  background: var(--navy);
+  background: var(--ink);
   color: #fff;
   font-weight: 700;
   font-size: 15px;
@@ -28,18 +28,18 @@
 
 .button:hover,
 .button:focus-visible {
-  background: #01293a; // navy, one step darker for hover feedback
-  border-color: var(--red);
+  background: var(--ink); // ink surface on hover; the purple border supplies the accent
+  border-color: var(--purple);
 }
 
 .button:focus-visible {
-  outline: 3px solid var(--red);
+  outline: 3px solid var(--purple);
   outline-offset: 2px;
 }
 
 .icon {
   flex-shrink: 0;
-  color: var(--red);
+  color: var(--purple);
   font-size: 16px;
 }
 

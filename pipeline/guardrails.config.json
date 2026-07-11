@@ -1,69 +1,159 @@
 {
   "_comment": "Hard rules enforced by pipeline/lib/guardrails.mjs at the QA gate (Stage 4). Any drafted page or brief that trips one of these is REJECTED, never published. Sourced from venussports-pipeline-spec.md §0.",
-
   "excluded_intent_patterns": [
-    "güncel giriş", "guncel giris", "giriş adresi", "giris adresi", "giriş linki", "giris linki",
-    "yeni giriş", "yeni giris", "mobil giriş", "mobil giris", "apk indir", "apk download",
-    "aynalink", "ayna link", "ayna site", "mirror link", "mirror site",
-    "canlı giriş adresi", "canli giris adresi", "güncel adres", "guncel adres",
-    "dns bypass", "vpn ile giriş", "erişim engeli kaldırma"
+    "güncel giriş",
+    "guncel giris",
+    "giriş adresi",
+    "giris adresi",
+    "giriş linki",
+    "giris linki",
+    "yeni giriş",
+    "yeni giris",
+    "mobil giriş",
+    "mobil giris",
+    "apk indir",
+    "apk download",
+    "aynalink",
+    "ayna link",
+    "ayna site",
+    "mirror link",
+    "mirror site",
+    "canlı giriş adresi",
+    "canli giris adresi",
+    "güncel adres",
+    "guncel adres",
+    "dns bypass",
+    "vpn ile giriş",
+    "erişim engeli kaldırma"
   ],
-
   "excluded_brands": [
-    "venusbet", "casinoroyal", "casino royal", "meritbet", "pashabet", "grandpashabet",
+    "venusbet",
+    "casinoroyal",
+    "casino royal",
+    "meritbet",
+    "pashabet",
+    "grandpashabet",
     "grand pashabet"
   ],
   "_excluded_brands_note": "\"venusbet\" here is a substring of this site's OWN name, \"venusbetbahis\" — still unresolved (see pipeline/site.config.json._todo). Confirm whether it's a real distinct competitor before relying on the naming-allowed hub below; right now this site's own brand name would trip this list on hubs OTHER than the one below.",
-
   "_excluded_brands_naming_comment": "Policy decision (2026-07): factual, no-link coverage of these operators (what they are, history, why they're unlicensed) is permitted ONLY on the hub(s) listed below — consumer-safety warning content, not promotion. A hyperlink or bare URL to any of them is rejected on EVERY hub with no exception (checkExcludedBrandLinks) — 'no link, ever' is the one absolute here. Where a link would normally go, use a fixed notice instead, e.g.: 'We can't link to this site — it's not licensed to operate in Turkey. See our FAQ for how to check if an operator is licensed.' Never add access/circumvention guidance (VPN, accessing from another country, etc.) — that's a hard no regardless of hub, and is already blocked by excluded_intent_patterns.",
-  "excluded_brands_naming_allowed_hubs": ["C"],
-
+  "excluded_brands_naming_allowed_hubs": [
+    "C"
+  ],
   "_promotional_guard_comment": "Even on an allowed hub, naming an excluded brand alongside any of these phrases is rejected — the naming has to read as a warning, not a steer.",
   "promotional_guard_phrases": [
-    "bonus", "hoşgeldin bonusu", "hosgeldin bonusu", "bedava bahis", "deneme bonusu",
-    "üye ol", "uye ol", "kayıt ol", "kayit ol", "hemen katıl", "hemen katil", "şimdi katıl", "simdi katil",
-    "tavsiye ederiz", "en iyi seçim", "en iyi secim", "oran artırımı", "oran artirimi",
-    "sign up", "join now", "claim your bonus", "we recommend", "best choice", "register now"
+    "bonus",
+    "hoşgeldin bonusu",
+    "hosgeldin bonusu",
+    "bedava bahis",
+    "deneme bonusu",
+    "üye ol",
+    "uye ol",
+    "kayıt ol",
+    "kayit ol",
+    "hemen katıl",
+    "hemen katil",
+    "şimdi katıl",
+    "simdi katil",
+    "tavsiye ederiz",
+    "en iyi seçim",
+    "en iyi secim",
+    "oran artırımı",
+    "oran artirimi",
+    "sign up",
+    "join now",
+    "claim your bonus",
+    "we recommend",
+    "best choice",
+    "register now"
   ],
-
   "excluded_brief_files": [
     "2026-06-30-venusbet-review.md",
     "2026-06-30-pashabet-review.md",
     "2026-06-30-grandpashabet-review.md"
   ],
-
   "licensed_operators_only": [
-    "nesine", "misli", "bilyoner", "tuttur", "spor toto", "iddaa"
+    "nesine",
+    "misli",
+    "bilyoner",
+    "tuttur",
+    "spor toto",
+    "iddaa"
   ],
-
   "ymyl": {
-    "applies_to_hubs": ["B", "C"],
+    "applies_to_hubs": [
+      "B",
+      "C"
+    ],
     "required_markers": {
-      "age_notice": ["18+", "18 yaş", "18 yas"],
-      "helpline": ["yesilay.org.tr", "yeşilay", "yesilay", "yedam", "alo 115", "115"]
+      "age_notice": [
+        "18+",
+        "18 yaş",
+        "18 yas"
+      ],
+      "helpline": [
+        "yesilay.org.tr",
+        "yeşilay",
+        "yesilay",
+        "yedam",
+        "alo 115",
+        "115"
+      ]
     }
   },
-
   "quality": {
     "min_word_count": 600,
     "require_information_gain_block": true,
-    "information_gain_signals": ["<table", "| --- |", "|---|", "<ol", "1. ", "step", "adım"],
+    "information_gain_signals": [
+      "<table",
+      "| --- |",
+      "|---|",
+      "<ol",
+      "1. ",
+      "step",
+      "adım"
+    ],
     "duplicate_jaccard_threshold": 0.55
   },
-
   "_voice_comment": "House writing standard from content-strategy.md 'Write So It Doesn't Read as AI'. These are WARN-level: they don't block publish, but the runbook requires fixing every warn before a page goes out. Tune freely.",
   "voice": {
     "banned_words": [
-      "delve", "leverage", "unlock", "elevate", "tapestry", "nuanced", "multifaceted",
-      "comprehensive", "transformative", "game-changer", "groundbreaking", "holistic",
-      "innovative", "seamlessly", "streamline", "robust", "foster", "empower", "beacon"
+      "delve",
+      "leverage",
+      "unlock",
+      "elevate",
+      "tapestry",
+      "nuanced",
+      "multifaceted",
+      "comprehensive",
+      "transformative",
+      "game-changer",
+      "groundbreaking",
+      "holistic",
+      "innovative",
+      "seamlessly",
+      "streamline",
+      "robust",
+      "foster",
+      "empower",
+      "beacon"
     ],
-    "hollow_openers": ["certainly,", "great question", "of course,", "in conclusion,", "in today's world"],
-    "vague_intensifiers": ["truly", "genuinely", "incredibly", "very unique"],
+    "hollow_openers": [
+      "certainly,",
+      "great question",
+      "of course,",
+      "in conclusion,",
+      "in today's world"
+    ],
+    "vague_intensifiers": [
+      "truly",
+      "genuinely",
+      "incredibly",
+      "very unique"
+    ],
     "max_em_dashes": 2,
     "max_keyword_density_pct": 2.5
   },
-
   "_structure_comment": "On-page SEO structure from content-strategy.md 'Content structure' + 'Meta descriptions'. WARN-level.",
   "structure": {
     "focus_keyword_in_first_words": 50,
@@ -72,12 +162,32 @@
     "meta_min_chars": 150,
     "meta_max_chars": 160
   },
-
   "_seo_comment": "On-page SEO checks derived directly from docs/seo (Google Search Central) so the gate enforces Google's rules, not just house style. WARN-level (autopilot still blocks on warns). byline_date → docs/seo/ranking-and-search-appearance/03-byline-dates.md. images → docs/seo/ranking-and-search-appearance/08-image-seo.md. (Canonical/CWV/JSON-LD are NOT checked here — they live in the Next.js <head>, not the post body this gate sees; enforce those via the seo-speed-optimization skill on the frontend.)",
   "seo": {
     "require_visible_byline_date": true,
-    "byline_date_labels": ["published", "posted", "updated", "last updated", "yayınland", "güncellend"],
+    "byline_date_labels": [
+      "published",
+      "posted",
+      "updated",
+      "last updated",
+      "yayınland",
+      "güncellend"
+    ],
     "require_img_alt": true,
-    "generic_image_filename_patterns": ["img[_-]?\\d+", "image\\d*", "dsc[_-]?\\d+", "pic\\d*", "photo\\d*", "screenshot.*", "untitled.*", "\\d+"]
-  }
+    "generic_image_filename_patterns": [
+      "img[_-]?\\d+",
+      "image\\d*",
+      "dsc[_-]?\\d+",
+      "pic\\d*",
+      "photo\\d*",
+      "screenshot.*",
+      "untitled.*",
+      "\\d+"
+    ]
+  },
+  "own_brands": [
+    "venusbetbahis",
+    "venusbetbahis.com.tr",
+    "blog.venusbetbahis.com"
+  ]
 }

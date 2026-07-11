@@ -36,8 +36,8 @@ export default class MyDocument extends Document {
           {/* Warm up the connection to the WordPress image host so non-hero
               images (post-card thumbnails etc., served straight from WP) skip
               the DNS+TLS handshake on first request. */}
-          <link rel="preconnect" href="https://venusbetbahis.com.tr" crossOrigin="" />
-          <link rel="dns-prefetch" href="https://venusbetbahis.com.tr" />
+          <link rel="preconnect" href="https://blog.venusbetbahis.com" crossOrigin="" />
+          <link rel="dns-prefetch" href="https://blog.venusbetbahis.com" />
           {this.helmetHeadComponents}
         </Head>
         <body {...this.helmetBodyAttrComponents}>

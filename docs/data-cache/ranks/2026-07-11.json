@@ -1,0 +1,39 @@
+{
+  "pulledAt": "2026-07-11T11:37:07.329Z",
+  "source": "semrush",
+  "database": "tr",
+  "keywords": [
+    {
+      "pageId": "SB-01",
+      "keyword": "oranı düşen maçlar",
+      "volume": 60500,
+      "position": null,
+      "url": null,
+      "ownUrls": []
+    },
+    {
+      "pageId": "SB-02",
+      "keyword": "sistem kupon hesaplama",
+      "volume": 3600,
+      "position": null,
+      "url": null,
+      "ownUrls": []
+    },
+    {
+      "pageId": "SB-03",
+      "keyword": "bahis ne demek",
+      "volume": 3600,
+      "position": null,
+      "url": null,
+      "ownUrls": []
+    },
+    {
+      "pageId": "SC-01",
+      "keyword": "yasa dışı bahis nedir",
+      "volume": 1300,
+      "position": null,
+      "url": null,
+      "ownUrls": []
+    }
+  ]
+}

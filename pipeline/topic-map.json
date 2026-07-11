@@ -8,37 +8,293 @@
     "note": "map carries author_role only; concrete WP user ID resolved at publish time"
   },
   "hubs": {
-    "A": { "name": "Sports Coverage", "author_role": "sports", "category_slug": "super-lig" },
-    "B": { "name": "Legal Betting Education", "author_role": "betting", "category_slug": "iddaa-turkey-betting" },
-    "C": { "name": "Consumer Safety & Responsible Gambling", "author_role": "betting", "category_slug": "betting-guides" }
+    "A": {
+      "name": "Sports Coverage",
+      "author_role": "sports",
+      "category_slug": "super-lig"
+    },
+    "B": {
+      "name": "Legal Betting Education",
+      "author_role": "betting",
+      "category_slug": "iddaa-turkey-betting"
+    },
+    "C": {
+      "name": "Consumer Safety & Responsible Gambling",
+      "author_role": "betting",
+      "category_slug": "betting-guides"
+    }
   },
   "queue": [
-    { "id": "SB-01", "hub": "B", "kw": "iddaa nasıl oynanır", "vol": 1900, "kd": 25, "intent": "informational", "schema": "HowTo", "tier": 1, "status": "todo" },
-    { "id": "SB-02", "hub": "B", "kw": "iddaa oranları nasıl hesaplanır", "vol": 140, "kd": 19, "intent": "informational", "schema": "Article", "tier": 1, "status": "todo" },
-    { "id": "SA-08", "hub": "A", "kw": "süper lig gol krallığı", "vol": 90500, "kd": 41, "intent": "informational", "schema": "Table", "tier": 1, "status": "todo" },
-    { "id": "SA-07", "hub": "A", "kw": "maç özeti", "vol": 14800, "kd": 42, "intent": "informational", "schema": "Article", "tier": 1, "status": "todo" },
-    { "id": "SC-04", "hub": "C", "kw": "yasadışı bahis siteleri", "vol": 590, "kd": 43, "intent": "informational", "schema": "Article", "tier": 1, "status": "todo" },
-    { "id": "SA-03", "hub": "A", "kw": "galatasaray maçı ne zaman", "vol": 301000, "kd": 54, "intent": "navigational", "schema": "SportsEvent", "tier": 2, "status": "todo" },
-    { "id": "SA-04", "hub": "A", "kw": "fenerbahçe transfer haberleri", "vol": 110000, "kd": 63, "intent": "informational", "schema": "NewsArticle", "tier": 2, "status": "todo" },
-    { "id": "SA-02", "hub": "A", "kw": "süper lig fikstür", "vol": 135000, "kd": 67, "intent": "informational", "schema": "WebPage", "tier": 2, "status": "todo" },
-    { "id": "SB-10", "hub": "B", "kw": "canlı iddaa nasıl oynanır", "vol": 70, "kd": 75, "intent": "informational", "schema": "HowTo", "tier": 3, "status": "todo" },
-    { "id": "SA-11", "hub": "A", "kw": "süper lig maç sonuçları", "vol": 165000, "kd": 86, "intent": "informational", "schema": "Article", "tier": 3, "status": "todo" },
-    { "id": "SA-01", "hub": "A", "kw": "süper lig puan durumu", "vol": 2740000, "kd": 89, "intent": "informational", "schema": "Table", "tier": 3, "status": "todo" },
-    { "id": "SA-12", "hub": "A", "kw": "süper lig canlı skor", "vol": 22200, "kd": 92, "intent": "navigational", "schema": "WebPage", "tier": 3, "status": "todo" },
-    { "id": "SB-09", "hub": "B", "kw": "lisanslı iddaa siteleri", "vol": 20, "kd": null, "intent": "commercial", "schema": "Article", "tier": 4, "status": "todo" },
-    { "id": "SC-01", "hub": "C", "kw": "güvenilir bahis sitesi nasıl anlaşılır", "vol": 30, "kd": null, "intent": "informational", "schema": "HowTo", "tier": 4, "status": "todo" },
-    { "id": "SC-07", "hub": "C", "kw": "kumar bağımlılığı belirtileri", "vol": 0, "kd": null, "intent": "informational", "schema": "Article", "tier": 4, "status": "todo" },
-    { "id": "SC-09", "hub": "C", "kw": "kumar bağımlılığı yardım hattı", "vol": 0, "kd": null, "intent": "navigational", "schema": "Article", "tier": 4, "status": "todo" },
-    { "id": "SB-11", "hub": "B", "kw": "iddaa bahis türleri", "vol": null, "kd": null, "intent": "informational", "schema": "Article", "tier": 2, "status": "todo" },
-    { "id": "SB-12", "hub": "B", "kw": "alt üst bahis nedir", "vol": null, "kd": null, "intent": "informational", "schema": "Article", "tier": 2, "status": "todo" },
-    { "id": "SB-13", "hub": "B", "kw": "iddaa kupon nasıl yapılır", "vol": null, "kd": null, "intent": "informational", "schema": "HowTo", "tier": 2, "status": "todo" },
-    { "id": "SC-11", "hub": "C", "kw": "sahte bahis sitesi nasıl anlaşılır", "vol": null, "kd": null, "intent": "informational", "schema": "HowTo", "tier": 2, "status": "todo" },
-    { "id": "SC-12", "hub": "C", "kw": "ödeme yapmayan bahis sitesi", "vol": null, "kd": null, "intent": "informational", "schema": "Article", "tier": 2, "status": "todo" }
+    {
+      "id": "SB-01",
+      "hub": "B",
+      "kw": "oranı düşen maçlar",
+      "vol": 60500,
+      "kd": 17,
+      "intent": "informational",
+      "schema": "Table",
+      "tier": 1,
+      "status": "todo",
+      "journey": {
+        "depth": "intermediate",
+        "bridgesTo": [],
+        "retentionHook": "none"
+      }
+    },
+    {
+      "id": "SB-02",
+      "hub": "B",
+      "kw": "sistem kupon hesaplama",
+      "vol": 3600,
+      "kd": 27,
+      "intent": "informational",
+      "schema": "Table",
+      "tier": 1,
+      "status": "todo",
+      "journey": {
+        "depth": "intermediate",
+        "bridgesTo": [],
+        "retentionHook": "none"
+      }
+    },
+    {
+      "id": "SB-03",
+      "hub": "B",
+      "kw": "bahis ne demek",
+      "vol": 3600,
+      "kd": 42,
+      "intent": "informational",
+      "schema": "Article",
+      "tier": 2,
+      "status": "todo",
+      "journey": {
+        "depth": "intermediate",
+        "bridgesTo": [],
+        "retentionHook": "none"
+      }
+    },
+    {
+      "id": "SB-04",
+      "hub": "B",
+      "kw": "bahis nedir nasıl oynanır",
+      "vol": 210,
+      "kd": 37,
+      "intent": "informational",
+      "schema": "Article",
+      "tier": 2,
+      "status": "todo",
+      "journey": {
+        "depth": "beginner",
+        "bridgesTo": [],
+        "retentionHook": "none"
+      }
+    },
+    {
+      "id": "SB-05",
+      "hub": "B",
+      "kw": "sistem kupon nedir",
+      "vol": 480,
+      "kd": 27,
+      "intent": "informational",
+      "schema": "Article",
+      "tier": 1,
+      "status": "todo",
+      "journey": {
+        "depth": "beginner",
+        "bridgesTo": [],
+        "retentionHook": "none"
+      }
+    },
+    {
+      "id": "SB-06",
+      "hub": "B",
+      "kw": "sistem kupon nasıl oynanır",
+      "vol": 140,
+      "kd": 24,
+      "intent": "informational",
+      "schema": "Article",
+      "tier": 1,
+      "status": "todo",
+      "journey": {
+        "depth": "beginner",
+        "bridgesTo": [],
+        "retentionHook": "none"
+      }
+    },
+    {
+      "id": "SB-07",
+      "hub": "B",
+      "kw": "en iyi sistem kuponu nasıl yapılır",
+      "vol": 70,
+      "kd": 22,
+      "intent": "informational",
+      "schema": "Article",
+      "tier": 1,
+      "status": "todo",
+      "journey": {
+        "depth": "beginner",
+        "bridgesTo": [],
+        "retentionHook": "none"
+      }
+    },
+    {
+      "id": "SB-08",
+      "hub": "B",
+      "kw": "çapraz bahis nedir",
+      "vol": 170,
+      "kd": 26,
+      "intent": "informational",
+      "schema": "Article",
+      "tier": 1,
+      "status": "todo",
+      "journey": {
+        "depth": "beginner",
+        "bridgesTo": [],
+        "retentionHook": "none"
+      }
+    },
+    {
+      "id": "SB-09",
+      "hub": "B",
+      "kw": "ikili bahis nedir",
+      "vol": 140,
+      "kd": 19,
+      "intent": "informational",
+      "schema": "Article",
+      "tier": 1,
+      "status": "todo",
+      "journey": {
+        "depth": "beginner",
+        "bridgesTo": [],
+        "retentionHook": "none"
+      }
+    },
+    {
+      "id": "SB-10",
+      "hub": "B",
+      "kw": "tabela bahis nedir",
+      "vol": 110,
+      "kd": 13,
+      "intent": "informational",
+      "schema": "Article",
+      "tier": 1,
+      "status": "todo",
+      "journey": {
+        "depth": "beginner",
+        "bridgesTo": [],
+        "retentionHook": "none"
+      }
+    },
+    {
+      "id": "SB-11",
+      "hub": "B",
+      "kw": "sanal bahis nedir",
+      "vol": 260,
+      "kd": 46,
+      "intent": "informational",
+      "schema": "Article",
+      "tier": 2,
+      "status": "todo",
+      "journey": {
+        "depth": "beginner",
+        "bridgesTo": [],
+        "retentionHook": "none"
+      }
+    },
+    {
+      "id": "SB-12",
+      "hub": "B",
+      "kw": "yasal bahis nedir",
+      "vol": 140,
+      "kd": 37,
+      "intent": "informational",
+      "schema": "Article",
+      "tier": 2,
+      "status": "todo",
+      "journey": {
+        "depth": "beginner",
+        "bridgesTo": [],
+        "retentionHook": "none"
+      }
+    },
+    {
+      "id": "SC-01",
+      "hub": "C",
+      "kw": "yasa dışı bahis nedir",
+      "vol": 1300,
+      "kd": 44,
+      "intent": "informational",
+      "schema": "Article",
+      "tier": 2,
+      "status": "todo",
+      "journey": {
+        "depth": "beginner",
+        "bridgesTo": [],
+        "retentionHook": "none"
+      }
+    },
+    {
+      "id": "SC-02",
+      "hub": "C",
+      "kw": "yasadışı bahis oynamanın cezası nedir",
+      "vol": 140,
+      "kd": 40,
+      "intent": "informational",
+      "schema": "Article",
+      "tier": 2,
+      "status": "todo",
+      "journey": {
+        "depth": "beginner",
+        "bridgesTo": [],
+        "retentionHook": "none"
+      }
+    },
+    {
+      "id": "SC-03",
+      "hub": "C",
+      "kw": "bahis sitelerinden neden mesaj gelir",
+      "vol": 320,
+      "kd": 36,
+      "intent": "informational",
+      "schema": "Article",
+      "tier": 2,
+      "status": "todo",
+      "journey": {
+        "depth": "intermediate",
+        "bridgesTo": [],
+        "retentionHook": "none"
+      }
+    },
+    {
+      "id": "SC-04",
+      "hub": "C",
+      "kw": "kumar bağımlılığı belirtileri nelerdir",
+      "vol": 90,
+      "kd": 25,
+      "intent": "informational",
+      "schema": "Article",
+      "tier": 1,
+      "status": "todo",
+      "journey": {
+        "depth": "intermediate",
+        "bridgesTo": [],
+        "retentionHook": "none"
+      }
+    }
   ],
   "topical_fill": [
-    "iddaa bahis türleri", "alt üst bahis nedir", "değer bahis nedir", "beklenen değer bahis",
-    "bankroll yönetimi", "bahis sitesi lisanslı mı", "sahte bahis sitesi nasıl anlaşılır",
-    "bahis sitesi dolandırıcılığı", "ödeme yapmayan bahis sitesi", "kumar bağımlılığı belirtileri",
-    "kumar oynamayı bırakma", "kumar bağımlılığı yardım hattı", "kişisel veri güvenliği bahis"
+    "iddaa bahis türleri",
+    "alt üst bahis nedir",
+    "değer bahis nedir",
+    "beklenen değer bahis",
+    "bankroll yönetimi",
+    "bahis sitesi lisanslı mı",
+    "sahte bahis sitesi nasıl anlaşılır",
+    "bahis sitesi dolandırıcılığı",
+    "ödeme yapmayan bahis sitesi",
+    "kumar bağımlılığı belirtileri",
+    "kumar oynamayı bırakma",
+    "kumar bağımlılığı yardım hattı",
+    "kişisel veri güvenliği bahis"
   ]
 }

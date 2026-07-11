@@ -1,0 +1,5 @@
+{ "pageId": "SB-01", "gatheredAt": "2026-07-11T00:00:00.000Z", "sources": [
+  { "url": "https://www.iddaa.com/populer-bahisler/futbol", "title": "İddaa popüler bahisler", "publisher": "iddaa.com (resmi)", "type": "reference", "note": "official odds reference — cite for how odds are set" },
+  { "url": "https://eksisozluk.com/orani-dusen-maclar--2272879", "title": "oranı düşen maçlar — ekşi sözlük", "publisher": "ekşi sözlük", "type": "related", "note": "user questions/misconceptions to answer (information gain)" },
+  { "url": "https://www.dw.com/tr/yasa-d%C4%B1%C5%9F%C4%B1-bahis-sistemi-nas%C4%B1l-i%C5%9Fliyor/a-70766052", "title": "Yasa dışı bahis sistemi nasıl işliyor", "publisher": "DW Türkçe", "type": "news", "note": "responsible-context framing on betting markets" }
+] }

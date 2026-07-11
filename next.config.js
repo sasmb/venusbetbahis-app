@@ -17,7 +17,7 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'venussports.live',
+        hostname: 'blog.venusbetbahis.com',
       },
     ],
   },

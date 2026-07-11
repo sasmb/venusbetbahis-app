@@ -2,7 +2,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-3);
-  background: var(--bone);
+  background: var(--cream);
   border-radius: var(--radius-pill);
   padding: var(--space-2) var(--space-4);
   flex-wrap: wrap;
@@ -11,11 +11,11 @@
 .name {
   font-weight: 700;
   font-size: 15px;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .role {
-  background: var(--navy);
+  background: var(--ink);
   color: #fff;
   font-weight: 500;
   font-size: 12px;
