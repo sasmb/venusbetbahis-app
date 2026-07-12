@@ -106,7 +106,10 @@ export function constructPageMetadata(defaultMetadata = {}, pageMetadata = {}, o
 
   const url = `${homepage}${asPath}`;
   const pathname = new URL(url).pathname;
-  const canonical = pageMetadata.canonical || `${homepage}${pathname}`;
+  // trailingSlash:true is set, so the derived canonical must end in "/" to match
+  // the served URL (otherwise Google sees canonical -> 301 -> real URL). A custom
+  // WP-provided canonical is respected verbatim.
+  const canonical = pageMetadata.canonical || withTrailingSlash(`${homepage}${pathname}`);
 
   const metadata = {
     canonical,
@@ -115,6 +118,13 @@ export function constructPageMetadata(defaultMetadata = {}, pageMetadata = {}, o
     },
     twitter: {},
   };
+
+  // Carry a page-level robots directive (e.g. WP SEO plugin noindex/nofollow)
+  // through so helmetSettingsFromMetadata can emit the meta tag. Shaped
+  // { noindex, nofollow } by lib/posts|pages|categories.
+  if (pageMetadata.robots) {
+    metadata.robots = pageMetadata.robots;
+  }
 
   // Static Properties
   // Loop through top level metadata properties that rely on a non-object value
@@ -189,6 +199,46 @@ export function constructPageMetadata(defaultMetadata = {}, pageMetadata = {}, o
  * helmetSettingsFromMetadata
  */
 
+// Map a short language code (the 2-char value we store) to an Open Graph locale
+// (`xx_XX`). Falls back to `xx_XX` (uppercased region = uppercased language) for
+// codes we don't special-case, which is correct for tr -> tr_TR.
+const OG_LOCALE_BY_LANGUAGE = {
+  tr: 'tr_TR',
+  en: 'en_US',
+};
+
+function ogLocaleFromLanguage(language) {
+  if (!language) return undefined;
+  const code = String(language).toLowerCase();
+  if (OG_LOCALE_BY_LANGUAGE[code]) return OG_LOCALE_BY_LANGUAGE[code];
+  // Unknown code: synthesize a plausible locale (e.g. de -> de_DE).
+  return /^[a-z]{2}$/.test(code) ? `${code}_${code.toUpperCase()}` : undefined;
+}
+
+// BCP-47 hreflang tag (e.g. tr -> tr-TR) for the site's single locale. Reuses
+// the OG locale (xx_XX) and swaps the underscore for a hyphen. The `.tr` ccTLD
+// is not required to target Turkey — this hreflang + <html lang> + og:locale
+// are what tell Google the audience is Turkish.
+export function hreflangFromLanguage(language) {
+  const ogLocale = ogLocaleFromLanguage(language);
+  return ogLocale ? ogLocale.replace('_', '-') : undefined;
+}
+
+// Normalize a canonical/hreflang URL to honor trailingSlash:true — the site
+// root and every path must end in "/", so Google doesn't see a redirect
+// between the canonical and the served URL. Query/hash are dropped (canonicals
+// point at the clean path). A path already ending in "/" is left alone.
+export function withTrailingSlash(url = '') {
+  if (!url) return url;
+  try {
+    const u = new URL(url);
+    if (!u.pathname.endsWith('/')) u.pathname = `${u.pathname}/`;
+    return `${u.origin}${u.pathname}`;
+  } catch {
+    return url.endsWith('/') ? url : `${url}/`;
+  }
+}
+
 export function helmetSettingsFromMetadata(metadata = {}, options = {}) {
   const { link = [], meta = [], setTitle = true } = options;
 
@@ -204,6 +254,15 @@ export function helmetSettingsFromMetadata(metadata = {}, options = {}) {
     settings.title = metadata.title;
   }
 
+  // A page-level robots directive (WP SEO plugin) becomes a real meta tag; an
+  // absent/empty directive emits nothing, so pages stay indexable by default.
+  const robotsDirectives = [];
+  if (metadata.robots?.noindex) robotsDirectives.push('noindex');
+  if (metadata.robots?.nofollow) robotsDirectives.push('nofollow');
+  const robotsContent = robotsDirectives.join(', ');
+
+  const ogLocale = ogLocaleFromLanguage(metadata.language);
+
   settings.link = [
     ...link,
     {
@@ -217,6 +276,14 @@ export function helmetSettingsFromMetadata(metadata = {}, options = {}) {
     {
       name: 'description',
       content: sanitizedDescription,
+    },
+    {
+      name: 'robots',
+      content: robotsContent,
+    },
+    {
+      property: 'og:locale',
+      content: ogLocale,
     },
     {
       property: 'og:title',

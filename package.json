@@ -1,6 +1,6 @@
 {
   "name": "venusbetbahis",
-  "homepage": "https://venusbetbahis.com.tr",
+  "homepage": "https://www.venusbetbahis.com",
   "version": "0.1.0",
   "license": "MIT",
   "author": "VenusBetBahis",
@@ -58,9 +58,9 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://venusbetbahis.com.tr"
+    "url": "https://www.venusbetbahis.com"
   },
   "bugs": {
-    "url": "https://venusbetbahis.com.tr"
+    "url": "https://www.venusbetbahis.com"
   }
 }

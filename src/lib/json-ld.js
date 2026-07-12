@@ -11,6 +11,11 @@ import config from '../../package.json';
 // so we use the 512px brand icon rather than the tiny favicon.
 const ORGANIZATION_LOGO = '/android-chrome-512x512.png';
 
+// Fallback Article image when a post has no WordPress featured image. Google
+// treats `image` as recommended, so we point at the brand icon rather than
+// emitting `[undefined]`.
+const DEFAULT_ARTICLE_IMAGE = ORGANIZATION_LOGO;
+
 export function ArticleJsonLd({ post = {}, siteTitle = '' }) {
   const { homepage = '' } = config;
   const { title, slug, excerpt, date, author, categories, modified, featuredImage } = post;
@@ -18,10 +23,15 @@ export function ArticleJsonLd({ post = {}, siteTitle = '' }) {
   const datePublished = !!date && new Date(date);
   const dateModified = !!modified && new Date(modified);
 
-  /** TODO - As image is a recommended field would be interesting to have a
-   * default image in case there is no featuredImage comming from WP,
-   * like the open graph social image
-   * */
+  // `image` is a recommended field, so fall back to the brand icon when a post
+  // has no WordPress featured image (otherwise we'd emit `[undefined]`).
+  const image = featuredImage?.sourceUrl ? [featuredImage.sourceUrl] : [`${homepage}${DEFAULT_ARTICLE_IMAGE}`];
+
+  // dateModified defaults to datePublished, but only when we actually have one —
+  // calling .toISOString() on `false` would throw at build for a post missing
+  // both dates.
+  const publishedIso = datePublished ? datePublished.toISOString() : '';
+  const modifiedIso = dateModified ? dateModified.toISOString() : publishedIso;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -31,11 +41,11 @@ export function ArticleJsonLd({ post = {}, siteTitle = '' }) {
       '@id': `${homepage}${path}`,
     },
     headline: title,
-    image: [featuredImage?.sourceUrl],
-    datePublished: datePublished ? datePublished.toISOString() : '',
-    dateModified: dateModified ? dateModified.toISOString() : datePublished.toISOString(),
+    image,
+    datePublished: publishedIso,
+    dateModified: modifiedIso,
     description: excerpt,
-    keywords: [categories.map(({ name }) => `${name}`).join(', ')],
+    keywords: Array.isArray(categories) ? categories.map(({ name }) => name) : [],
     copyrightYear: datePublished ? datePublished.getFullYear() : '',
     author: {
       '@type': 'Person',
@@ -164,7 +174,7 @@ export function WebpageJsonLd({ title = '', description = '', siteTitle = '', sl
   const path = pagePathBySlug(slug);
 
   const jsonLd = {
-    '@context': 'http://schema.org',
+    '@context': 'https://schema.org',
     '@type': 'WebPage',
     name: title,
     description: description,

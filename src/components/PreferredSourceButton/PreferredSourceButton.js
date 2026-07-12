@@ -2,7 +2,7 @@ import { FaStar } from 'react-icons/fa';
 
 import styles from './PreferredSourceButton.module.scss';
 
-const DEFAULT_DOMAIN = 'venusbetbahis.com.tr';
+const DEFAULT_DOMAIN = 'www.venusbetbahis.com';
 const LABEL = "VenusBetBahis'ı Google'da tercih edilen kaynak seç";
 const SUBTEXT = 'Öne çıkan haberlerde bizi daha kolay bulun.';
 

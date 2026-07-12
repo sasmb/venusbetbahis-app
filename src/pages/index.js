@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet';
-import { useRouter } from 'next/router';
 import Link from 'next/link';
 
 import useSite from 'hooks/use-site';
@@ -47,10 +46,13 @@ const catOf = (p) => p?.categories?.[0]?.name || 'Haberler';
 const authorOf = (p) => p?.author?.name || 'VenusBetBahis';
 
 export default function Home({ posts = [] }) {
-  const { metadata = {}, homepage = 'https://venusbetbahis.com.tr' } = useSite();
+  const { metadata = {}, homepage = 'https://www.venusbetbahis.com' } = useSite();
   const { title = 'VenusBetBahis' } = metadata;
-  const router = useRouter();
-  const canonical = `${homepage}${router.asPath}`;
+  // This IS the site root, so the canonical must always be the homepage itself.
+  // Deriving it from router.asPath produced `${homepage}/index/` (a URL that
+  // doesn't exist) because the Pages-Router index route reports asPath as
+  // `/index` under trailingSlash. Pin it to the trailing-slash root instead.
+  const canonical = `${homepage}/`;
   const ogImage = `${homepage}/android-chrome-512x512.png`;
   const pageTitle = 'VenusBetBahis: Türk Spor Haberleri, Tahminler ve Bahis İpuçları';
   const pageDesc =
@@ -74,6 +76,12 @@ export default function Home({ posts = [] }) {
         <title>{pageTitle}</title>
         <meta name="description" content={pageDesc} />
         <link rel="canonical" href={canonical} />
+        {/* Turkish-audience signals. This page uses its own Helmet (not Layout),
+            so it must set og:locale + hreflang itself. hreflang points at the
+            same canonical URL, per Google's self-reference requirement. */}
+        <link rel="alternate" hrefLang="tr-TR" href={canonical} />
+        <link rel="alternate" hrefLang="x-default" href={canonical} />
+        <meta property="og:locale" content="tr_TR" />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="VenusBetBahis" />
         <meta property="og:title" content={pageTitle} />
